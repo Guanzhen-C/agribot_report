@@ -11,6 +11,7 @@ import time
 SERIAL = '003000224856511520343739'
 ACKERMANN_SAMPLE_POINT = .875
 ACKERMANN_TX_QUEUE_LEN = 1024
+PC_TX_QUEUE_LEN = ACKERMANN_TX_QUEUE_LEN
 
 
 def pc_device(sysfs=Path('/sys/class/net')):
@@ -41,18 +42,17 @@ def configure_pc(bitrate):
             timing = ['sample-point', str(ACKERMANN_SAMPLE_POINT)] if int(bitrate) == 1000000 else []
             run('/usr/sbin/ip', 'link', 'set', 'can0', 'type', 'can', 'bitrate', bitrate,
                 *timing, 'restart-ms', '0', 'fd', 'off')
-            if int(bitrate) == 1000000:
-                # Preserve the original, full-run-qualified prepare_can.sh
-                # settings rather than the kernel's 75% / 10-frame defaults.
-                run('/usr/sbin/ip', 'link', 'set', 'can0', 'txqueuelen', str(ACKERMANN_TX_QUEUE_LEN))
+            # Configure both profiles explicitly: a cold 250 kbit/s start must
+            # not inherit the kernel's 10-frame queue or a previous profile.
+            run('/usr/sbin/ip', 'link', 'set', 'can0', 'txqueuelen', str(PC_TX_QUEUE_LEN))
             run('/usr/sbin/ip', 'link', 'set', 'can0', 'up')
             actual, = json.loads(subprocess.check_output(
                 ['/usr/sbin/ip', '-json', '-details', 'link', 'show', 'can0']))
             bit_timing = actual['linkinfo']['info_data']['bittiming']
             if ('UP' not in actual['flags'] or bit_timing['bitrate'] != int(bitrate)
-                    or int(bitrate) == 1000000 and (
-                        abs(bit_timing['sample_point']-ACKERMANN_SAMPLE_POINT) > .0005
-                        or actual['txqlen'] != ACKERMANN_TX_QUEUE_LEN)):
+                    or actual['txqlen'] != PC_TX_QUEUE_LEN
+                    or int(bitrate) == 1000000 and
+                        abs(bit_timing['sample_point']-ACKERMANN_SAMPLE_POINT) > .0005):
                 raise RuntimeError('CAN initialization read-back differs from the qualified configuration')
             return {'interface': 'can0', 'serial': SERIAL, 'bitrate': int(bitrate),
                     'sample_point': bit_timing['sample_point'], 'tx_queue_len': actual['txqlen'],

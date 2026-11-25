@@ -19,11 +19,22 @@ def test_each_start_flushes_only_the_bound_pc_interface(monkeypatch, bitrate):
     timing = ('sample-point', '0.875') if bitrate == '1000000' else ()
     expected = [('/usr/sbin/ip', 'link', 'set', 'can0', 'down'),
         ('/usr/sbin/ip', 'link', 'set', 'can0', 'type', 'can', 'bitrate', bitrate, *timing, 'restart-ms', '0', 'fd', 'off')]
-    if bitrate == '1000000':
-        expected.append(('/usr/sbin/ip', 'link', 'set', 'can0', 'txqueuelen', '1024'))
+    expected.append(('/usr/sbin/ip', 'link', 'set', 'can0', 'txqueuelen', '1024'))
     expected.append(('/usr/sbin/ip', 'link', 'set', 'can0', 'up'))
     assert calls == expected
     assert result['queues_flushed'] is True
+    assert result['tx_queue_len'] == 1024
+
+
+def test_tracked_cold_start_cannot_report_the_kernel_default_queue_as_ready(monkeypatch):
+    import json
+    monkeypatch.setattr(admin_bus, 'pc_device', lambda: Path('/sys/class/net/can0'))
+    monkeypatch.setattr(admin_bus, 'run', lambda *args: None)
+    actual = [{'flags': ['UP'], 'txqlen': 10,
+               'linkinfo': {'info_data': {'bittiming': {'bitrate': 250000, 'sample_point': .875}}}}]
+    monkeypatch.setattr(admin_bus.subprocess, 'check_output', lambda *args, **kwargs: json.dumps(actual).encode())
+    with pytest.raises(RuntimeError, match='read-back differs'):
+        admin_bus.configure_pc('250000')
 
 
 @pytest.mark.parametrize('sample,queue', [(.75, 1024), (.875, 10)])

@@ -16,6 +16,7 @@ from sensor_msgs.msg import JointState
 from std_msgs.msg import Float64MultiArray, String
 
 from .isobus_can_mux import CAN_FRAME
+from .pc_zqwl import open_configured
 from .physical_can_guard import PhysicalTxGuard, temporary_tx_error
 from .tracked_work_wire import (CounterLease, body_velocity, decode_drive, decode_work,
                                drive_feedback, mounted_work, plant_feedback, shredder_feedback, work_targets)
@@ -51,9 +52,12 @@ class TrackedGazeboCanBridge(Node):
         mounted_work((0, 0, 0), self.implement)
         interface = self.declare_parameter('can_interface', 'can0').value
         serial = self.declare_parameter('usb_serial', '003000224856511520343739').value
-        self.bus = open_physical(interface, serial)
         self.open_bus = lambda: open_physical(interface, serial)
-        self.tx_guard = PhysicalTxGuard(interface, serial, 250000)
+        self.bus = open_configured(250000, (0x514, 0x580), (0x532, 0x533, 0x534, 0x5b0, 0x5b2, 0x5b3, 0x5b4))
+        self.tx_guard = None
+        if self.bus is None:
+            self.bus = self.open_bus()
+            self.tx_guard = PhysicalTxGuard(interface, serial, 250000)
         self.drive_lease, self.work_lease = CounterLease(.5), CounterLease(.5)
         self.target = (0., 0., False)
         self.gears = (0, 0, 0)
@@ -104,7 +108,8 @@ class TrackedGazeboCanBridge(Node):
 
     def send(self, identifier, payload):
         self.bus.send(CAN_FRAME.pack(identifier, 8, payload))
-        self.tx_guard.sent()
+        if self.tx_guard is not None:
+            self.tx_guard.sent()
         self.tx += 1
 
     def hold(self):
@@ -115,7 +120,8 @@ class TrackedGazeboCanBridge(Node):
         now = time.monotonic()
         transmitting = True
         try:
-            self.tx_guard.check()
+            if self.tx_guard is not None:
+                self.tx_guard.check()
             transmitting = False
             for _ in range(64):
                 try:
@@ -183,7 +189,7 @@ class TrackedGazeboCanBridge(Node):
                 self.target, self.gears = (0., 0., False), (0, 0, 0)
                 self.get_logger().info('Physical tracked CAN recovered; old actuator targets discarded')
         except (OSError, ValueError) as error:
-            transient = transmitting and temporary_tx_error(error)
+            transient = self.tx_guard is not None and transmitting and temporary_tx_error(error)
             if not self.fault:
                 self.fault_since = now
             if not self.fault or self.recoverable_fault:
@@ -207,7 +213,8 @@ class TrackedGazeboCanBridge(Node):
                 motion_authorized=self.motion, work_authorized=self.work,
                 rx=self.rx, tx=self.tx, rejected=self.rejected, fault=self.fault,
                 errors=self.errors, recoverable_fault=self.recoverable_fault,
-                transport_recoveries=self.tx_guard.recoveries, awaiting_neutral=self.awaiting_neutral,
+                transport_recoveries=self.tx_guard.recoveries if self.tx_guard is not None else 0,
+                awaiting_neutral=self.awaiting_neutral,
                 feedback_fresh=now-self.last_feedback_sent < .5,
                 drive_lease_fresh=self.drive_lease.fresh(now),
                 work_lease_fresh=self.work_lease.fresh(now),

@@ -25,6 +25,9 @@ def load(path=None, validate_flash=True):
             raise FileNotFoundError(value[key])
     if not re.fullmatch('[a-zA-Z0-9]+', value['probe_serial']):
         raise ValueError('Invalid debug probe identity')
+    if 'pc_zqwl_serial' in value and (not isinstance(value['pc_zqwl_serial'], str) or
+            not re.fullmatch(r'[0-9A-F]{12}', value['pc_zqwl_serial'])):
+        raise ValueError('Invalid PC HIL ZQWL serial')
     return value
 
 

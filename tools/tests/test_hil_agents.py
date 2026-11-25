@@ -81,6 +81,18 @@ def test_agent_commands_use_only_the_selected_isolated_scenario(tmp_path, identi
     assert '/agribot_ws/' not in json.dumps(agent.command(selected, 'test_run', 'runtime'), default=str)
 
 
+def test_cdc_selection_reaches_pc_agent_without_running_socketcan_helper(tmp_path, monkeypatch):
+    backend = RuntimeBackend({'pc_zqwl_serial': '8479A4970539'}, tmp_path, lambda *_: None)
+    calls = []
+    monkeypatch.setattr(backend, 'execute', lambda command, **_kwargs: calls.append(command))
+    backend.agent('pc', 'preflight', '--profile', 'ackermann_apple')
+    assert calls[-1][-2:] == ['--pc-zqwl-serial', '8479A4970539']
+    monkeypatch.setattr(backend, 'agent', lambda *args: calls.append(args))
+    backend.configure_bus(1000000)
+    assert len(calls) == 2
+    assert calls[1] == ('rdk', 'prepare_bus')
+
+
 def test_legacy_bridges_are_authorized_only_after_readiness_before_mission(tmp_path, monkeypatch):
     backend = RuntimeBackend({}, tmp_path, lambda *_: None)
     calls = []

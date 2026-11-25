@@ -13,6 +13,7 @@ from rclpy.qos import QoSProfile, ReliabilityPolicy
 from geometry_msgs.msg import Twist
 from sensor_msgs.msg import JointState
 from std_msgs.msg import Float64MultiArray, Int16, String
+from agribot_hil_apple.pc_zqwl import open_configured
 from agribot_hil_apple.physical_can_guard import PhysicalTxGuard, temporary_tx_error
 from agribot_hil_apple.async_trace import AsyncTrace
 
@@ -46,9 +47,14 @@ class Bridge(Node):
         super().__init__('hil_hitch_native_plant')
         self.declare_parameter('physical_can', not args.sil)
         self.declare_parameter('powertrain_force_plant', args.powertrain)
-        self.bus = open_bus(args.interface, args.serial, args.sil)
         self.open_bus = lambda: open_bus(args.interface, args.serial, args.sil)
-        self.tx_guard = None if args.sil else PhysicalTxGuard(args.interface, args.serial, 250000)
+        self.bus = None if args.sil else open_configured(
+            250000, (DRIVE, VALVE, ENGINE, TRANSMISSION), (SENSOR, DRIVE_STATE, *SENSORS))
+        self.tx_guard = None
+        if self.bus is None:
+            self.bus = self.open_bus()
+            if not args.sil:
+                self.tx_guard = PhysicalTxGuard(args.interface, args.serial, 250000)
         self.fault, self.fault_since, self.errors = '', 0., 0
         self.recoverable_fault, self.awaiting_neutral = False, False
         self.transmitting, self.last_feedback_sent, self.last_status = False, 0., 0.

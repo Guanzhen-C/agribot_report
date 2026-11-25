@@ -5,7 +5,70 @@ from rcl_interfaces.srv import GetParameters, SetParametersAtomically
 
 import pytest
 
-from agribot_hil_apple.navigation import Navigator, PARAMETER_UPDATE_TIMEOUT, ViaPathProgress, advance_via_index
+from agribot_hil_apple.navigation import (Navigator, PARAMETER_UPDATE_TIMEOUT, SimulationDeadline,
+                                         ViaPathProgress, advance_via_index)
+
+
+def test_slow_hil_does_not_spend_simulation_budget_on_wall_time():
+    deadline = SimulationDeadline(900., 10., 100.)
+    for elapsed in range(1, 1001):
+        deadline.check(10.+elapsed*.3, 100.+elapsed)
+    assert deadline.last_sim == 310.
+
+
+def test_follow_deadline_retains_original_simulation_time_budget():
+    deadline = SimulationDeadline(900., 10., 100.)
+    deadline.check(910., 1000.)
+    with pytest.raises(TimeoutError, match='simulation-time budget'):
+        deadline.check(910.1, 1000.1)
+
+
+def test_paused_hil_clock_is_not_an_unbounded_motion_wait():
+    deadline = SimulationDeadline(900., 10., 100.)
+    deadline.check(10., 105.)
+    with pytest.raises(TimeoutError, match='stopped advancing'):
+        deadline.check(10., 105.01)
+
+
+@pytest.mark.parametrize('stamp', [9., float('nan'), float('inf')])
+def test_invalid_or_rewound_hil_clock_fails_closed(stamp):
+    deadline = SimulationDeadline(900., 10., 100.)
+    with pytest.raises(TimeoutError, match='clock moved backwards or is invalid'):
+        deadline.check(stamp, 101.)
+
+
+def test_continuously_slow_hil_still_has_a_wall_clock_safety_limit():
+    deadline = SimulationDeadline(900., 10., 100.)
+    for elapsed in range(1, 1801):
+        deadline.check(10.+elapsed*.1, 100.+elapsed)
+    with pytest.raises(TimeoutError, match='wall-clock safety limit'):
+        deadline.check(190.1, 1901.)
+
+
+def test_follow_can_complete_after_900_wall_seconds_in_a_slow_simulation(monkeypatch):
+    from action_msgs.msg import GoalStatus
+    from geometry_msgs.msg import PoseStamped
+    from nav_msgs.msg import Path
+    from agribot_hil_apple import navigation
+
+    elapsed = [0.]
+    future = SimpleNamespace(done=lambda: elapsed[0] >= 1001.,
+                             result=lambda: SimpleNamespace(status=GoalStatus.STATUS_SUCCEEDED))
+    goal = SimpleNamespace(accepted=True, get_result_async=lambda: future)
+    node = SimpleNamespace(
+        wait_ready=lambda: None, wait_active=lambda _: None,
+        controller=SimpleNamespace(wait_for_server=lambda **_: True,
+                                   send_goal_async=lambda *args, **kwargs: goal),
+        wait=lambda value, _: value, active_goal=None,
+        route_points=[], route_index=0, pose=None,
+        get_clock=lambda: SimpleNamespace(now=lambda: SimpleNamespace(
+            nanoseconds=int((10.+elapsed[0]*.3)*1e9))))
+    monkeypatch.setattr(navigation.time, 'monotonic', lambda: 100.+elapsed[0])
+    monkeypatch.setattr(navigation.rclpy, 'spin_once',
+                        lambda *args, **kwargs: elapsed.__setitem__(0, elapsed[0]+1.))
+    Navigator.follow(node, Path(poses=[PoseStamped()]), timeout=900.)
+    assert elapsed[0] == 1001.
+    assert node.active_goal is None
 
 
 def test_docking_profile_uses_humble_services_and_preserves_previous_values():

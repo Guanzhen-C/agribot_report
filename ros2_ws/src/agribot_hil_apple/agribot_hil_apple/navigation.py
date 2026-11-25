@@ -98,6 +98,26 @@ class PathProgress:
         return self.last_progress is not None and now-self.last_progress > self.patience
 
 
+class SimulationDeadline:
+    """Budget HIL motion in simulation time, with bounded wall-clock escape."""
+    def __init__(self, timeout, simulation, wall):
+        self.timeout = timeout
+        self.started_sim = self.last_sim = simulation
+        self.started_wall = self.last_tick_wall = wall
+
+    def check(self, simulation, wall):
+        if not math.isfinite(simulation) or simulation < self.last_sim:
+            raise TimeoutError('HIL simulation clock moved backwards or is invalid')
+        if simulation > self.last_sim:
+            self.last_sim, self.last_tick_wall = simulation, wall
+        if simulation-self.started_sim > self.timeout:
+            raise TimeoutError('FollowPath simulation-time budget expired')
+        if wall-self.last_tick_wall > 5.:
+            raise TimeoutError('HIL simulation clock stopped advancing')
+        if wall-self.started_wall > 1800.:
+            raise TimeoutError('FollowPath HIL wall-clock safety limit expired')
+
+
 class Navigator(Node):
     def __init__(self):
         super().__init__('hil_mission_navigation', parameter_overrides=[
@@ -227,7 +247,8 @@ class Navigator(Node):
             raise RuntimeError('MPPI rejected the path')
         self.active_goal = goal
         future = goal.get_result_async()
-        deadline = time.monotonic()+timeout
+        deadline = SimulationDeadline(timeout, self.get_clock().now().nanoseconds/1e9,
+                                      time.monotonic())
         while not future.done():
             rclpy.spin_once(self, timeout_sec=.1)
             if (progress.expired(self.get_clock().now().nanoseconds/1e9) or
@@ -238,8 +259,8 @@ class Navigator(Node):
                 if result.status == GoalStatus.STATUS_SUCCEEDED:
                     return
                 raise ControllerPathError('Path progress stalled; controller cancelled for a fresh Smac plan')
-            if time.monotonic() > deadline:
-                raise TimeoutError('FollowPath result timed out')
+            if not future.done():
+                deadline.check(self.get_clock().now().nanoseconds/1e9, time.monotonic())
         result = future.result()
         self.active_goal = None
         if result.status != GoalStatus.STATUS_SUCCEEDED:

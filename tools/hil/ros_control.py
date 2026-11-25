@@ -9,6 +9,7 @@ import sys
 import time
 
 import rclpy
+from diagnostic_msgs.msg import DiagnosticArray
 from geometry_msgs.msg import Twist
 from lifecycle_msgs.srv import GetState
 from nav_msgs.msg import Odometry
@@ -31,6 +32,17 @@ class Control(Node):
             ('/fastlivo_rtk/odometry', Odometry), ('/odometry/filtered_navsat', Odometry)]
         self.subscriptions_ = [self.create_subscription(kind, topic,
             lambda message, name=topic: self.receive(name, message), qos_profile_sensor_data) for topic, kind in topics]
+        if car == 'Car0' and role == 'pc' and os.environ.get('AGRIBOT_HIL_PC_ZQWL_SERIAL'):
+            self.subscriptions_.append(self.create_subscription(
+                DiagnosticArray, '/diagnostics', self.receive_chassis_diagnostics, qos_profile_sensor_data))
+
+    def receive_chassis_diagnostics(self, message):
+        for status in message.status:
+            if (status.name == 'agribot/chassis_can/ackermann' and
+                    status.hardware_id.startswith('/dev/serial/by-id/usb-ZQWL-CANFD_')):
+                values = {pair.key: pair.value for pair in status.values}
+                if values.get('can_transport') == 'zqwl_cdc':
+                    self.data['X5 CAN feedback'] = (time.monotonic(), values.get('feedback_fresh') == 'true')
 
     def receive(self, topic, message):
         if isinstance(message, String):
@@ -67,6 +79,9 @@ class Control(Node):
             return False
         if self.car == 'Car0':
             status = self.fresh('/hil/can/status', 1.5)
+            if (os.environ.get('AGRIBOT_HIL_PC_ZQWL_SERIAL') and
+                    self.fresh('X5 CAN feedback', 1.5) is not True):
+                return False
             return bool(status and not status.get('fault') and status.get('truth_fresh')
                         and status.get('command_fresh') and status.get('feedback_fresh'))
         status = self.fresh('/hil/tracked_can/status', 1.5)
@@ -75,7 +90,7 @@ class Control(Node):
         raw = bytes.fromhex(gateway['data'])
         mask = {'sprayer': 3, 'shredder': 4}.get(status.get('implement_kind'))
         return bool(not status.get('fault') and status.get('truth_fresh') and status.get('motors_fresh') and
-            status.get('feedback_fresh') and
+            status.get('feedback_fresh') and status.get('drive_lease_fresh') and status.get('work_lease_fresh') and
             mask is not None and len(raw) == 8 and raw[0] == raw[1] == 1 and raw[2] & mask == mask)
 
     def ready(self, stop_file=None):

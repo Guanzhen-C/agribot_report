@@ -157,11 +157,12 @@ def test_navigation_recovery_stops_after_four_attempts_without_progress():
 def test_return_uses_static_planner_configuration_without_a_blocking_rebuild():
     calls = []
     route = [[41., 32.5, 3.141592653589793], [41., 36., 0.], [2., 36., 0.]]
-    node = SimpleNamespace(manifest={'return_via': route},
-        navigate=lambda *args: calls.append(args),
-        navigate_profile=lambda *args: pytest.fail('Return must not rebuild Smac between phases'))
+    node = SimpleNamespace(manifest={'return_via': route, 'return_position_tolerance_m': .2632937431335449},
+        navigate_profile=lambda *args: calls.append(args))
     Mission.finish_route(node)
-    assert calls == [('return', route)]
+    assert calls == [('return', route, '/controller_server',
+                      {'goal_checker.xy_goal_tolerance': .2632937431335449*.9})]
+    assert node.manifest['return_position_tolerance_m'] == .2632937431335449
 
 
 @pytest.mark.parametrize('route', [
@@ -170,9 +171,19 @@ def test_return_uses_static_planner_configuration_without_a_blocking_rebuild():
 ])
 def test_completion_uses_only_requested_points_without_adding_home_or_point_one(route):
     calls = []
-    node = SimpleNamespace(manifest={'completion_via': route}, navigate=lambda *args: calls.append(args))
+    node = SimpleNamespace(manifest={'completion_via': route, 'return_position_tolerance_m': .2632937431335449},
+                           navigate_profile=lambda *args: calls.append(args))
     Mission.finish_route(node)
-    assert calls == [('completion', route)]
+    assert calls == [('completion', route, '/controller_server',
+                      {'goal_checker.xy_goal_tolerance': .2632937431335449*.9})]
+
+
+@pytest.mark.parametrize('tolerance', [0., -1., float('nan'), float('inf')])
+def test_final_control_reserve_rejects_invalid_geometry(tolerance):
+    node = SimpleNamespace(manifest={'completion_via': [], 'return_position_tolerance_m': tolerance},
+        navigate_profile=lambda *args: pytest.fail('Invalid geometry must not reach the controller'))
+    with pytest.raises(ValueError, match='half-wheelbase tolerance'):
+        Mission.finish_route(node)
 
 
 @pytest.mark.parametrize('fail', [False, True])

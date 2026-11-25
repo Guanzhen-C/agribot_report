@@ -13,7 +13,8 @@ from rclpy.node import Node
 from rcl_interfaces.msg import SetParametersResult
 from std_msgs.msg import String
 
-from .can_wire import CanSocket, COMMAND_ID, FEEDBACK_IDS, decode_command, feedback_payload
+from .can_wire import AckermannPlantCdc, CanSocket, COMMAND_ID, FEEDBACK_IDS, decode_command, feedback_payload
+from .pc_zqwl import open_configured
 
 
 def actuator_command(payload, wheelbase, authorized):
@@ -32,8 +33,12 @@ class GazeboCanBridge(Node):
         serial = self.declare_parameter('usb_serial', '').value.removeprefix('usb:')
         interface = self.declare_parameter('can_interface', 'can0').value
         self.wheelbase = self.declare_parameter('wheelbase_m', .5265874862670898).value
-        self.bus = CanSocket(interface, serial, [COMMAND_ID])
-        self.bus.socket.setblocking(False)
+        cdc = open_configured(1000000, (COMMAND_ID,), FEEDBACK_IDS)
+        if cdc is None:
+            self.bus = CanSocket(interface, serial, [COMMAND_ID])
+            self.bus.socket.setblocking(False)
+        else:
+            self.bus = AckermannPlantCdc(cdc)
         self.publisher = self.create_publisher(Twist, '/hil/actuator/cmd_vel', 1)
         self.status = self.create_publisher(String, '/hil/can/status', 1)
         self.create_subscription(Odometry, '/hil/ground_truth', self.odometry, 5)

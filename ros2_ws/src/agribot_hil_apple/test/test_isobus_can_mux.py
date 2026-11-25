@@ -1,6 +1,6 @@
 import pytest
 
-from agribot_hil_apple.isobus_can_mux import Decoder, Frame, allowed, packet, pgn
+from agribot_hil_apple.isobus_can_mux import AddressClaimRetry, CLIENT_NAME, GATEWAY_NAME, Decoder, Frame, allowed, packet, pgn
 
 
 def test_manufacturer_extended_data_layout():
@@ -41,3 +41,39 @@ def test_status_and_resynchronization():
     assert decoder.feed(b'garbage' + heartbeat + packet(frame)) == [frame]
     with pytest.raises(ValueError):
         Frame(0x1800, bytes(8))
+
+
+def test_short_status_from_pc_adapter_preserves_the_following_can_frame():
+    heartbeat = bytes.fromhex('5aff00030000000000002c0700110000a5')
+    frame = Frame(0x514, bytes(7) + b'\xa5')
+    decoder = Decoder()
+    assert decoder.feed(heartbeat[:13]) == []
+    assert decoder.feed(heartbeat[13:] + packet(frame)) == [frame]
+    assert decoder.invalid == 0
+
+
+def test_retries_a_lost_claim_until_authenticated_gateway_is_ready():
+    retry = AddressClaimRetry()
+    client = Frame(0x18eeff90, CLIENT_NAME, True)
+    gateway = Frame(0x18eeff91, GATEWAY_NAME, True)
+    ready = Frame(0x18ff6091, bytes.fromhex('0101039100000092'), True)
+    assert retry.due(10.) == ()
+    retry.observe(client, 1., outbound=True)
+    retry.observe(client, 1., outbound=False)  # Local CAN echo is not an address conflict.
+    assert retry.due(1.99) == ()
+    assert retry.due(2.) == (client, Frame(0x18eaff90, b'\x00\xee\x00', True))
+    retry.observe(ready, 2.1, outbound=False)
+    assert retry.due(2.99) == ()
+    assert len(retry.due(3.)) == 2  # A status packet alone does not prove the identity.
+    retry.observe(gateway, 3.1, outbound=False)
+    retry.observe(ready, 3.2, outbound=False)
+    assert retry.due(4.) == ()
+
+
+def test_claim_retry_respects_conflicts_and_does_not_replay_work_commands():
+    retry = AddressClaimRetry()
+    retry.observe(Frame(0x18ef9190, bytes(8), True), 0., outbound=True)
+    assert retry.due(5.) == ()
+    retry.observe(Frame(0x18eeff90, CLIENT_NAME, True), 1., outbound=True)
+    retry.observe(Frame(0x18eeff90, GATEWAY_NAME, True), 1.5, outbound=False)
+    assert retry.due(3.) == ()

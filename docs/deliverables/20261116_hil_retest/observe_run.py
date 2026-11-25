@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -17,7 +18,10 @@ def main():
     root = args.root.resolve()
     sys.path.insert(0,str(root/'tools/hil'))
     from agent import Agent
-    agent = Agent(root/'.local/hil','pc')
+    from config import load
+    local_config = os.environ.get('AGRIBOT_HIL_CONFIG') or root/'.local/hil/connection.json'
+    serial = load(local_config, validate_flash=False).get('pc_zqwl_serial')
+    agent = Agent(root/'.local/hil','pc', serial)
     selected = agent.select(args.profile)
     args.output.mkdir(parents=True,exist_ok=False)
     scripts = Path(__file__).resolve().parent
@@ -29,6 +33,11 @@ def main():
     manifest = dict(scope='Passive subscriptions and CAN reception only',run_id=args.run,
                     recorder=str(source),recorder_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
                     original_output=str(args.output))
+    if serial and args.profile != 'ackermann_apple':
+        manifest.update(scope='Independent ROS subscriptions; physical CAN archived from transport owners',
+                        pc_zqwl_serial=serial, native_can_source=(
+                            'hardware-evidence/x5/usb-can.jsonl' if args.profile.startswith('tracked_') else
+                            'hardware-evidence/pc/pc-can.jsonl'))
     child = stream = extra_stream = None
     try:
         if args.profile.startswith('tracked_'):

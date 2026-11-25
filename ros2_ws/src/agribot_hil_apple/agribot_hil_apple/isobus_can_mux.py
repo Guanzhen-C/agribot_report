@@ -14,6 +14,11 @@ import time
 
 CAN_FRAME = struct.Struct('=IB3x8s')
 EFF = 0x80000000
+STATUS_PACKET_SIZES = {0xfe: 32, 0xff: 17}
+BENCH_USB_PRODUCTS = {'966960660237': '0105', '9C7C777C0630': '0100'}
+DEFAULT_SERIAL = '9C7C777C0630'
+CLIENT_NAME = bytes.fromhex('610ae0ff008200a0')
+GATEWAY_NAME = bytes.fromhex('620ae0ff008200a0')
 ALLOWED_PGNS = {0xea00, 0xee00, 0xef00, 0xec00, 0xeb00, 0xc800, 0xc700,
                 0xff50, 0xff52, 0xff53, 0xff54, 0xff60, 0xff61}
 
@@ -48,6 +53,48 @@ def allowed(frame, outbound):
     return frame.identifier in ({0x514} if outbound else {0x532, 0x533, 0x534}) and len(frame.data) == 8
 
 
+class AddressClaimRetry:
+    """Recover from a handshake lost while the physical gateways open their channels."""
+
+    def __init__(self):
+        self.client = None
+        self.gateway_address = None
+        self.next_retry = 0.
+        self.complete = False
+
+    def observe(self, frame, now, outbound):
+        if not frame.extended:
+            return
+        group, source = pgn(frame.identifier), frame.identifier & 0xff
+        if group == 0xee00 and len(frame.data) == 8:
+            if outbound and frame.data == CLIENT_NAME:
+                self.client = frame if source < 0xfe else None
+                self.next_retry = now + 1.
+            elif not outbound:
+                if frame.data == GATEWAY_NAME:
+                    self.gateway_address = source if source < 0xfe else None
+                elif source == self.gateway_address:
+                    self.gateway_address = None
+                if (self.client is not None and source == (self.client.identifier & 0xff) and
+                        frame.data != CLIENT_NAME):
+                    self.client = None
+        if not outbound and group == 0xff60 and source == self.gateway_address:
+            data = frame.data
+            check = 0
+            for byte in data:
+                check ^= byte
+            if len(data) == 8 and not check and data[:2] == b'\x01\x01' and data[3] == source:
+                self.complete = True
+
+    def due(self, now):
+        if self.complete or self.client is None or now < self.next_retry:
+            return ()
+        self.next_retry = now + 1.
+        source = self.client.identifier & 0xff
+        # Repeat only the actual stack announcement and the ISO Request for PGN EE00.
+        return self.client, Frame(0x18eaff00 | source, b'\x00\xee\x00', True)
+
+
 class Decoder:
     def __init__(self):
         self.buffer = bytearray()
@@ -65,13 +112,14 @@ class Decoder:
             if len(self.buffer) < 2:
                 break
             length = self.buffer[1]
-            if length in (0xfe, 0xff):
-                if len(self.buffer) < 32:
+            if length in STATUS_PACKET_SIZES:
+                size = STATUS_PACKET_SIZES[length]
+                if len(self.buffer) < size:
                     break
-                if self.buffer[31] != 0xa5:
+                if self.buffer[size - 1] != 0xa5:
                     del self.buffer[0]; self.invalid += 1
                 else:
-                    del self.buffer[:32]
+                    del self.buffer[:size]
                 continue
             if length > 8:
                 del self.buffer[0]; self.invalid += 1
@@ -108,7 +156,7 @@ def open_zqwl(port, serial):
     device = (Path('/sys/class/tty')/Path(port).resolve().name/'device').resolve()
     usb = next((item for item in (device, *device.parents) if (item/'idVendor').is_file()), None)
     if usb is None or (usb/'serial').read_text().strip() != serial or \
-            (usb/'idVendor').read_text().strip() != '3562' or (usb/'idProduct').read_text().strip() != '0105':
+            (usb/'idVendor').read_text().strip() != '3562' or (usb/'idProduct').read_text().strip() != BENCH_USB_PRODUCTS.get(serial):
         raise ValueError('Unexpected physical USB-CAN identity')
     from ament_index_python.packages import get_package_prefix
     module_path = Path(get_package_prefix('agribot_hardware_bringup'))/'lib/agribot_hardware_bringup/wheeltec_car_gui.py'
@@ -127,15 +175,17 @@ def main():
     import os
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--interface', default='vcan73')
-    parser.add_argument('--port', default='/dev/serial/by-id/usb-ZQWL-CANFD_ZQWL-CANFD_966960660237-if00')
-    parser.add_argument('--serial', default='966960660237')
+    parser.add_argument('--port')
+    parser.add_argument('--serial', choices=BENCH_USB_PRODUCTS, default=DEFAULT_SERIAL)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
+    args.port = args.port or f'/dev/serial/by-id/usb-ZQWL-CANFD_ZQWL-CANFD_{args.serial}-if00'
     if args.output.exists():
         raise FileExistsError(args.output)
     bus = open_virtual(args.interface)
     link, driver = open_zqwl(args.port, args.serial)
     decoder = Decoder()
+    claims = AddressClaimRetry()
     running = True
 
     def stop(*_):
@@ -146,7 +196,12 @@ def main():
     start = time.monotonic()
     report = dict(scope='Single real ZQWL CDC owner; internal vcan is not a CAN bypass',
                   port=args.port, serial=args.serial, bitrate=250000,
-                  sent=[], received=[], blocked=0, errors=[])
+                  sent=[], received=[], address_claim_retries=0, blocked=0, errors=[])
+
+    def send(frame):
+        link._write_all(packet(frame))
+        report['sent'].append([time.monotonic()-start, frame.identifier, frame.extended, frame.data.hex()])
+
     print(json.dumps(dict(ready=True, interface=args.interface, physical_serial=args.serial)), flush=True)
     try:
         while running:
@@ -159,6 +214,7 @@ def main():
                     if not allowed(frame, False):
                         report['blocked'] += 1
                         continue
+                    claims.observe(frame, time.monotonic(), outbound=False)
                     bus.send(CAN_FRAME.pack(frame.identifier | (EFF if frame.extended else 0),
                                             len(frame.data), frame.data.ljust(8, b'\0')))
                     report['received'].append([time.monotonic()-start, frame.identifier,
@@ -177,9 +233,13 @@ def main():
                     if not allowed(frame, True):
                         report['blocked'] += 1
                         continue
-                    link._write_all(packet(frame))
-                    report['sent'].append([time.monotonic()-start, frame.identifier,
-                                            frame.extended, frame.data.hex()])
+                    claims.observe(frame, time.monotonic(), outbound=True)
+                    send(frame)
+            retry = claims.due(time.monotonic())
+            if retry:
+                report['address_claim_retries'] += 1
+                for frame in retry:
+                    send(frame)
     except BaseException as error:
         report['errors'].append(str(error))
         raise

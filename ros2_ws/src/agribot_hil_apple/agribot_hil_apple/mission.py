@@ -184,7 +184,12 @@ class Mission:
 
     def finish_route(self):
         phase = 'completion' if 'completion_via' in self.manifest else 'return'
-        self.navigate(phase, self.manifest[phase+'_via'])
+        tolerance = float(self.manifest['return_position_tolerance_m'])
+        validate_finish_position(0., tolerance)
+        # Keep the physical half-wheelbase acceptance limit unchanged. Aim
+        # inside it to allow for localization error and settling after braking.
+        self.navigate_profile(phase, self.manifest[phase+'_via'], '/controller_server',
+                              {'goal_checker.xy_goal_tolerance': tolerance*.9})
 
     def run(self, execute, maximum, minimum):
         nav, arm = self.navigator, self.harvester

@@ -1,7 +1,9 @@
 """Finite read-only recorder for Car3/Car4, with the original sampling schema."""
 import argparse
+from contextlib import ExitStack
 import errno
 import json
+import os
 from pathlib import Path
 import socket
 import struct
@@ -42,6 +44,10 @@ def main():
     node = Node('hil_other_profile_readonly_observer')
     report = dict(run_id=args.run, profile=args.profile, counts={}, samples={}, transport_events=[],
         scope='Independent subscriptions and passive CAN reception; no command publishers')
+    pc_zqwl = os.environ.get('AGRIBOT_HIL_PC_ZQWL_SERIAL')
+    if pc_zqwl:
+        report.update(scope='Independent ROS subscriptions only; physical CAN is archived separately',
+                      pc_zqwl_serial=pc_zqwl)
     latest, sampled, clock = {}, {}, [0.]
     start = time.monotonic()
 
@@ -80,14 +86,19 @@ def main():
             ('status', '/hil_hitch/powertrain/status', String), ('joints', '/joint_states', JointState)]
     subscriptions = [node.create_subscription(kind, topic, lambda msg, key=name: receive(key, msg),
         qos_profile_sensor_data) for name, topic, kind in topics]
-    bus = socket.socket(socket.PF_CAN, socket.SOCK_RAW | socket.SOCK_NONBLOCK, socket.CAN_RAW)
-    bus.bind(('can0',))
     frame, last = struct.Struct('=IB3x8s'), 0.
     try:
-        with native.open('x') as stream:
+        with ExitStack() as resources:
+            if pc_zqwl:
+                bus = stream = None
+            else:
+                bus = resources.enter_context(socket.socket(
+                    socket.PF_CAN, socket.SOCK_RAW | socket.SOCK_NONBLOCK, socket.CAN_RAW))
+                bus.bind(('can0',))
+                stream = resources.enter_context(native.open('x'))
             while time.monotonic() < deadline:
                 rclpy.spin_once(node, timeout_sec=.02)
-                for _ in range(256):
+                for _ in range(256 if bus is not None else 0):
                     try:
                         raw = bus.recv(frame.size)
                     except BlockingIOError:
@@ -110,12 +121,12 @@ def main():
                 temporary.replace(result)
                 print(json.dumps(dict(phase=state.get('phase'), profile=args.profile, sim_time=clock[0],
                     truth=latest.get('truth', {}).get('position'))), flush=True)
-                stream.flush()
+                if stream is not None:
+                    stream.flush()
                 last = now
                 if state.get('run_id') != args.run or state.get('phase') in ('completed', 'failed', 'stopped'):
                     break
     finally:
-        bus.close()
         node.destroy_node()
         rclpy.try_shutdown()
 

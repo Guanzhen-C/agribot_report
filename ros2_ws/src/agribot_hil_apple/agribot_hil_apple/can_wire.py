@@ -144,6 +144,24 @@ class CanSocket:
         return True
 
 
+class AckermannPlantCdc:
+    def __init__(self, transport):
+        self.transport = transport
+
+    def send(self, identifier, data):
+        self.transport.send_frame(identifier, data)
+
+    def receive(self):
+        return self.transport.receive_frame()
+
+    def check_transmitter(self):
+        # Link health only. The X5 vehicle driver confirms actual CAN feedback.
+        self.transport.check()
+
+    def close(self):
+        self.transport.close()
+
+
 class ZqwlCdc:
     """Use the existing physical vehicle's CDC transport, not a new CAN driver."""
     def __init__(self, port, serial, identifiers, legacy_startup=False, trace=False):

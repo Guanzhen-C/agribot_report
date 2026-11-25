@@ -38,12 +38,14 @@ class RuntimeBackend:
         else:
             command = ['/usr/bin/python3', ROOT/'tools/hil/agent.py', '--root', ROOT/'.local/hil',
                        '--role', role, action, *arguments]
+            if self.config.get('pc_zqwl_serial'):
+                command.extend(['--pc-zqwl-serial', self.config['pc_zqwl_serial']])
         return self.execute(command, timeout=timeout, check=check)
 
     def preflight(self, selected, image):
         self.profile = selected
         verify_flash_scripts(self.config)
-        if not Path('/usr/local/libexec/agribot-hil-bus').is_file():
+        if not self.config.get('pc_zqwl_serial') and not Path('/usr/local/libexec/agribot-hil-bus').is_file():
             raise RuntimeError('HIL权限助手未安装，请先运行HIL部署准备。')
         # No commands are sent to a debug probe or CAN bus during this check.
         identities = []
@@ -55,7 +57,8 @@ class RuntimeBackend:
                 continue
         if identities.count(self.config['probe_serial']) != 1:
             raise RuntimeError('没有找到绑定的6750烧录器，未执行烧录。')
-        pc_device()
+        if not self.config.get('pc_zqwl_serial'):
+            pc_device()
         for path in Path('/sys/class/hidraw').glob('*'):
             for parent in path.resolve().parents:
                 try:
@@ -119,7 +122,8 @@ class RuntimeBackend:
         time.sleep(.5)
 
     def configure_bus(self, bitrate):
-        self.execute(['sudo', '-n', '/usr/local/libexec/agribot-hil-bus', 'pc', str(bitrate)])
+        if not self.config.get('pc_zqwl_serial'):
+            self.execute(['sudo', '-n', '/usr/local/libexec/agribot-hil-bus', 'pc', str(bitrate)])
         self.agent('rdk', 'prepare_bus')
 
     def start_pc(self, selected):

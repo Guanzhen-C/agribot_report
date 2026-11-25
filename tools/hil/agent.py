@@ -18,10 +18,13 @@ def execute(command, check=True):
 
 
 class Agent:
-    def __init__(self, root, role):
+    def __init__(self, root, role, pc_zqwl_serial=None):
         self.root, self.role = Path(root).resolve(), role
         if role == 'rdk' and self.root != Path.home()/'agribot_app_hil_ws':
             raise ValueError('Remote HIL root must be the separate agribot_app_hil_ws')
+        if pc_zqwl_serial is not None and (role != 'pc' or not re.fullmatch(r'[0-9A-F]{12}', pc_zqwl_serial)):
+            raise ValueError('Invalid PC HIL ZQWL binding')
+        self.pc_zqwl_serial = pc_zqwl_serial
         self.settings = json.loads((self.root/'agent.json').read_text())
         self.code = Path(self.settings['source_root'])
         self.catalog = json.loads((self.root/'catalog.json').read_text())
@@ -37,6 +40,7 @@ class Agent:
 
     def environment(self, profile):
         env = dict(os.environ)
+        env.pop('AGRIBOT_HIL_PC_ZQWL_SERIAL', None)
         scene = self.root/'runtime'/profile['runtime']
         env.update(ROS_DOMAIN_ID=str(profile['domain']), ROS_LOCALHOST_ONLY='0',
             RMW_IMPLEMENTATION='rmw_cyclonedds_cpp',
@@ -49,6 +53,8 @@ class Agent:
             AGRIBOT_HIL_PLUGIN_ROOT=str(self.root/'plugins'),
             AGRIBOT_ISOBUS_ENDPOINT=str(self.root/'build-isobus/hil_isobus_endpoint'))
         if self.role == 'pc':
+            if self.pc_zqwl_serial:
+                env['AGRIBOT_HIL_PC_ZQWL_SERIAL'] = self.pc_zqwl_serial
             env['GAZEBO_MODEL_PATH'] = ':'.join((str(self.code/'ros2_ws/src/agribot_ackermann_mppi/models'),
                 str(self.code/'ros2_ws/src'), env.get('GAZEBO_MODEL_PATH', '')))
         paths = [str(self.root/'install/agribot_hil_hitch/lib'), str(self.root/'install/lib'),
@@ -82,6 +88,12 @@ class Agent:
                                    'install ros-humble-compressed-image-transport before HIL startup')
         if not (self.root/'install/nav2_mppi_controller/share/nav2_mppi_controller/mppic.xml').is_file():
             raise RuntimeError('Independent HIL MPPI compatibility build is missing; prepare the HIL overlay first')
+        if self.pc_zqwl_serial:
+            check = subprocess.run(self.ros_command(selected, ['/usr/bin/python3', '-m',
+                'agribot_hil_apple.pc_zqwl']), env=self.environment(selected),
+                capture_output=True, text=True, timeout=30)
+            if check.returncode:
+                raise RuntimeError('PC侧智嵌物联USB-CAN检查失败：'+check.stderr[-1800:])
         # A real chassis driver outside an app HIL cgroup is never terminated here.
         if self.role == 'rdk':
             if selected['car'] in ('Car0', 'Car3'):
@@ -94,7 +106,10 @@ class Agent:
                     group = (Path('/proc')/pid/'cgroup').read_text()
                     if 'agribot-app-hil-' not in group:
                         raise RuntimeError('A chassis driver outside the app HIL session is running; real services were not changed')
-        return {'ready': True, 'role': self.role, 'profile': profile}
+        result = {'ready': True, 'role': self.role, 'profile': profile}
+        if self.pc_zqwl_serial:
+            result['pc_zqwl_serial'] = self.pc_zqwl_serial
+        return result
 
     def start(self, profile, run_id, mission=False):
         selected = self.select(profile)
@@ -111,6 +126,8 @@ class Agent:
         if self.role == 'pc':
             command[2:2] = ['--setenv=DISPLAY='+os.environ.get('DISPLAY', ':0'),
                 '--setenv=XAUTHORITY='+os.environ.get('XAUTHORITY', '/run/user/1000/gdm/Xauthority')]
+        if self.pc_zqwl_serial:
+            command.extend(['--pc-zqwl-serial', self.pc_zqwl_serial])
         execute(command)
         (self.root/('current_'+self.role+'.json')).write_text(json.dumps({'profile': profile, 'run_id': run_id})+'\n')
         return {'started': True, 'unit': self.unit(mission)}
@@ -146,7 +163,10 @@ class Agent:
     def exec_role(self, profile, run_id, kind):
         selected = self.select(profile)
         command = self.ros_command(selected, self.command(selected, run_id, kind))
-        os.execve(command[0], list(map(str, command)), self.environment(selected))
+        env = self.environment(selected)
+        env.pop('AGRIBOT_ORBOT_SOFTWARE', None)
+        env.pop('AGRIBOT_ORBOT_RUN_DIRECTORY', None)
+        os.execve(command[0], list(map(str, command)), env)
 
     def authorization(self, profile, enabled=False):
         selected = self.select(profile)
@@ -205,9 +225,10 @@ def main():
         'wait_ready', 'mission', 'mission_status', 'disarm', 'authorize'))
     parser.add_argument('--profile')
     parser.add_argument('--run-id')
+    parser.add_argument('--pc-zqwl-serial')
     parser.add_argument('--kind', choices=('runtime', 'mission'), default='runtime')
     args = parser.parse_args()
-    agent = Agent(args.root, args.role)
+    agent = Agent(args.root, args.role, args.pc_zqwl_serial)
     if args.action == 'exec_role':
         agent.exec_role(args.profile, args.run_id, args.kind)
     elif args.action == 'prepare_bus':
