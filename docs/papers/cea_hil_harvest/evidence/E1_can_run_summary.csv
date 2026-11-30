@@ -1,0 +1,8 @@
+﻿profile,run_id,recorder,bitrate_bps,tx,rx,timestamps,capture_span_s,reported_frame_errors,transport_recoveries,parser_invalid
+ackermann_apple,20261117T160700_521fdf7a,PC bridge final counters,1000000,68697,25720,aggregate_only,,0,0,
+tracked_sprayer,20261117T134959_0498bea9,usb-can.jsonl,250000,33074,69713,recorder_monotonic_wall,951.3278,0,,0
+tracked_shredder,20261117T133333_b21a1f70,usb-can.jsonl,250000,30606,62771,recorder_monotonic_wall,880.5487,0,,0
+tractor_powershift,20261117T144458_3fcd9f2b,pc-can.jsonl,250000,94502,62667,recorder_monotonic_wall,318.7819,,,
+tractor_powershift,20261117T144458_3fcd9f2b,rdk-can.jsonl,250000,24470,107495,recorder_monotonic_wall,307.9725,,,
+tractor_cvt,20261117T145122_a4564126,pc-can.jsonl,250000,92238,61057,recorder_monotonic_wall,310.9822,,,
+tractor_cvt,20261117T145122_a4564126,rdk-can.jsonl,250000,23866,104896,recorder_monotonic_wall,300.3577,,,

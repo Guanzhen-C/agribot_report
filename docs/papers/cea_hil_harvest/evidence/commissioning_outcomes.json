@@ -1,0 +1,12 @@
+[
+  {
+    "run_id": "20261130T115705_d245e842",
+    "phase": "startup",
+    "error": "Car0 physical CAN was not ready. Car0 plant has no fresh physical command/feedback exchange"
+  },
+  {
+    "run_id": "20261130T115853_216372b5",
+    "phase": "startup",
+    "error": "Stopped outside the dock position or heading tolerance"
+  }
+]

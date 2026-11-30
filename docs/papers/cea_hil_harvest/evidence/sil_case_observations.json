@@ -1,0 +1,67 @@
+{
+  "depth_recovery": {
+    "archive": "deepseek340",
+    "frames": [
+      {
+        "file": "wrist_0_0.npz",
+        "stamp_ns": 61634000000,
+        "valid": 0,
+        "total": 307200
+      },
+      {
+        "file": "wrist_0_1.npz",
+        "stamp_ns": 64925000000,
+        "valid": 286125,
+        "total": 307200
+      }
+    ]
+  },
+  "station_709": [
+    {
+      "archive": "urpj9b5n",
+      "complete": false,
+      "end_sample": {
+        "sim_s": 144.364,
+        "x_m": 18.843576625295814,
+        "y_m": 13.964051638188403,
+        "yaw_rad": -2.586032970105287,
+        "vx_m_s": -0.013849747478355079,
+        "wz_rad_s": -0.034355853370116395,
+        "progress_m": 0.22217438983023025,
+        "lateral_m": -0.01045942115815367,
+        "heading_error_rad": -0.21087283970445103
+      },
+      "trunk_contacts": 0,
+      "error": "Observed base left the certified forward arc: progress/lateral/heading=(0.22217438983023025, -0.01045942115815367, -0.21087283970445103), twist=(-0.013849747478355079, -0.034355853370116395)",
+      "search_view": 2,
+      "fruit_after_departure": null
+    },
+    {
+      "archive": "tj6Pef",
+      "complete": true,
+      "end_sample": {
+        "sim_s": 133.552,
+        "x_m": 17.91008460840639,
+        "y_m": 13.942412682121113,
+        "yaw_rad": 2.8596969087105504,
+        "vx_m_s": 0.019313693974648556,
+        "wz_rad_s": -0.005145497722555652,
+        "progress_m": 0.9793827874018347,
+        "lateral_m": -0.0035604260521465082,
+        "heading_error_rad": 0.007054858488932947
+      },
+      "trunk_contacts": 0,
+      "error": null,
+      "search_view": 2,
+      "fruit_after_departure": {
+        "model": "harvest_apple_8",
+        "center_in_base": [
+          -0.005386052714136669,
+          -0.10498847343094495,
+          0.244999998802151
+        ],
+        "inside_tray": true
+      }
+    }
+  ]
+}

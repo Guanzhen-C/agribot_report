@@ -1,0 +1,4 @@
+﻿group,online_archive,rules_archive,matching_archived_inputs,deepseek_pass,rules_pass,source_note
+340-normal,20261129DeepSeek全程340-KzmGfz,20261129本地规则全程340-qd0d3v9l,True,True,True,representative pair; one repetition per condition
+340-depth-dropout,deepseek340,rules340,True,True,True,representative pair; one repetition per condition
+709-forward,20261129DeepSeek全程709前进驶离-tj6Pef,20261129本地规则709前进驶离-1hhvqq8q,True,True,True,representative pair; one repetition per condition

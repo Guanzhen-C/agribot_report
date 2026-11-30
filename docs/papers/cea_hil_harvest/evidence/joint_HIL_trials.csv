@@ -1,0 +1,5 @@
+﻿site,strategy,run_id,ingress_direction,departure_direction,total_native_frames,ingress_nonzero_command_frames,exit_nonzero_command_frames,ingress_sim_s,exit_sim_s,ingress_to_final_verification_sim_s,online_requests,online_wall_s,fruit
+340,deepseek,20261130T120059_f73ebf1d,forward,reverse,11991,287,760,14.4,38.0,156.3,10,19.515,harvest_apple_8
+340,rules,20261130T120436_32855ebf,forward,reverse,10941,287,771,14.6,38.6,144.6,0,0,harvest_apple_8
+709,deepseek,20261130T120935_ed9e55a4,forward,forward,11376,285,276,14.3,13.9,145.2,9,28.716,harvest_apple_8
+709,rules,20261130T121304_c4f11e7f,forward,forward,9042,289,276,14.6,13.9,119.1,0,0,harvest_apple_8

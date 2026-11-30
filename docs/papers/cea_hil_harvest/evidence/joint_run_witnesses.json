@@ -1,0 +1,482 @@
+[
+  {
+    "run_id": "20261130T120059_f73ebf1d",
+    "site": 340,
+    "policy": "deepseek",
+    "first_depth_dropout": true,
+    "prior_route_archives": 0,
+    "firmware_sha256": "ab4f61ee8ff35657ced66ea75567d33804d53fb453890ac7d24a78852bc00191",
+    "flash_verified": true,
+    "protected_workstation_unchanged": true,
+    "total_can_frames": 11991,
+    "legs": {
+      "ingress": {
+        "nonzero_physical_commands": 287,
+        "straight_displacement_m": 1.1295198301162166,
+        "direction": "forward",
+        "elapsed_sim_s": 14.4,
+        "cadence": [
+          {
+            "direction": "rx",
+            "can_id": "0x181",
+            "frames": 295,
+            "mean_rate_hz": 19.9995165545434,
+            "median_gap_ms": 50.0010645,
+            "p95_gap_ms": 50.0795796,
+            "max_gap_ms": 50.258901
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x101",
+            "frames": 267,
+            "mean_rate_hz": 18.107234694990197,
+            "median_gap_ms": 59.845103,
+            "p95_gap_ms": 60.046510250000004,
+            "max_gap_ms": 60.108158
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x102",
+            "frames": 267,
+            "mean_rate_hz": 18.10722568591171,
+            "median_gap_ms": 59.8344525,
+            "p95_gap_ms": 60.04989425,
+            "max_gap_ms": 60.110835
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x103",
+            "frames": 267,
+            "mean_rate_hz": 18.1072254837653,
+            "median_gap_ms": 59.806197,
+            "p95_gap_ms": 60.0553185,
+            "max_gap_ms": 60.128576
+          }
+        ],
+        "x5_feedback_fresh": true,
+        "trunk_contacts": 0
+      },
+      "egress": {
+        "nonzero_physical_commands": 760,
+        "straight_displacement_m": 0.9678581792357016,
+        "direction": "reverse",
+        "elapsed_sim_s": 38.0,
+        "cadence": [
+          {
+            "direction": "rx",
+            "can_id": "0x181",
+            "frames": 768,
+            "mean_rate_hz": 19.99957038002417,
+            "median_gap_ms": 50.000862,
+            "p95_gap_ms": 50.0904111,
+            "max_gap_ms": 60.051522
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x101",
+            "frames": 691,
+            "mean_rate_hz": 18.015241117374288,
+            "median_gap_ms": 59.849104,
+            "p95_gap_ms": 60.05386054999999,
+            "max_gap_ms": 60.312248
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x102",
+            "frames": 691,
+            "mean_rate_hz": 18.01523118383124,
+            "median_gap_ms": 59.841173999999995,
+            "p95_gap_ms": 60.0552124,
+            "max_gap_ms": 60.291294
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x103",
+            "frames": 691,
+            "mean_rate_hz": 18.015240335164407,
+            "median_gap_ms": 59.818723500000004,
+            "p95_gap_ms": 60.0637735,
+            "max_gap_ms": 60.269265
+          }
+        ],
+        "x5_feedback_fresh": true,
+        "trunk_contacts": 0
+      }
+    },
+    "independent_stem_events": [
+      "break",
+      "established_grip",
+      "opened_grip"
+    ],
+    "fruit_events": {
+      "grip": "harvest_apple_8",
+      "detach": "harvest_apple_8",
+      "release": "harvest_apple_8"
+    },
+    "tray_after_exit": {
+      "fruit": "harvest_apple_8",
+      "inside_tray": true
+    },
+    "verified": true
+  },
+  {
+    "run_id": "20261130T120436_32855ebf",
+    "site": 340,
+    "policy": "rules",
+    "first_depth_dropout": true,
+    "prior_route_archives": 0,
+    "firmware_sha256": "ab4f61ee8ff35657ced66ea75567d33804d53fb453890ac7d24a78852bc00191",
+    "flash_verified": true,
+    "protected_workstation_unchanged": true,
+    "total_can_frames": 10941,
+    "legs": {
+      "ingress": {
+        "nonzero_physical_commands": 287,
+        "straight_displacement_m": 1.129321148423065,
+        "direction": "forward",
+        "elapsed_sim_s": 14.6,
+        "cadence": [
+          {
+            "direction": "rx",
+            "can_id": "0x181",
+            "frames": 297,
+            "mean_rate_hz": 19.99967625524062,
+            "median_gap_ms": 49.999682,
+            "p95_gap_ms": 50.084945749999996,
+            "max_gap_ms": 50.336186
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x101",
+            "frames": 267,
+            "mean_rate_hz": 17.984776934985778,
+            "median_gap_ms": 59.8653745,
+            "p95_gap_ms": 60.0536475,
+            "max_gap_ms": 60.273374
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x102",
+            "frames": 267,
+            "mean_rate_hz": 17.984820467379908,
+            "median_gap_ms": 59.850571,
+            "p95_gap_ms": 60.047293249999996,
+            "max_gap_ms": 60.307827
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x103",
+            "frames": 267,
+            "mean_rate_hz": 17.9847692985987,
+            "median_gap_ms": 59.836524,
+            "p95_gap_ms": 60.056735,
+            "max_gap_ms": 60.3075
+          }
+        ],
+        "x5_feedback_fresh": true,
+        "trunk_contacts": 0
+      },
+      "egress": {
+        "nonzero_physical_commands": 771,
+        "straight_displacement_m": 0.9696801263979267,
+        "direction": "reverse",
+        "elapsed_sim_s": 38.60000000000001,
+        "cadence": [
+          {
+            "direction": "rx",
+            "can_id": "0x181",
+            "frames": 779,
+            "mean_rate_hz": 19.999577741563115,
+            "median_gap_ms": 50.002044999999995,
+            "p95_gap_ms": 50.074613899999996,
+            "max_gap_ms": 50.183656
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x101",
+            "frames": 703,
+            "mean_rate_hz": 18.050514559848725,
+            "median_gap_ms": 59.8479405,
+            "p95_gap_ms": 60.062765549999995,
+            "max_gap_ms": 60.154461
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x102",
+            "frames": 703,
+            "mean_rate_hz": 18.050520670620433,
+            "median_gap_ms": 59.8339745,
+            "p95_gap_ms": 60.06064160000001,
+            "max_gap_ms": 60.16949
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x103",
+            "frames": 703,
+            "mean_rate_hz": 18.050507291535347,
+            "median_gap_ms": 59.828011,
+            "p95_gap_ms": 60.05600489999999,
+            "max_gap_ms": 60.234756
+          }
+        ],
+        "x5_feedback_fresh": true,
+        "trunk_contacts": 0
+      }
+    },
+    "independent_stem_events": [
+      "break",
+      "established_grip",
+      "opened_grip"
+    ],
+    "fruit_events": {
+      "grip": "harvest_apple_8",
+      "detach": "harvest_apple_8",
+      "release": "harvest_apple_8"
+    },
+    "tray_after_exit": {
+      "fruit": "harvest_apple_8",
+      "inside_tray": true
+    },
+    "verified": true
+  },
+  {
+    "run_id": "20261130T120935_ed9e55a4",
+    "site": 709,
+    "policy": "deepseek",
+    "first_depth_dropout": false,
+    "prior_route_archives": 8,
+    "firmware_sha256": "ab4f61ee8ff35657ced66ea75567d33804d53fb453890ac7d24a78852bc00191",
+    "flash_verified": true,
+    "protected_workstation_unchanged": true,
+    "total_can_frames": 11376,
+    "legs": {
+      "ingress": {
+        "nonzero_physical_commands": 285,
+        "straight_displacement_m": 1.1197607896051982,
+        "direction": "forward",
+        "elapsed_sim_s": 14.299999999999999,
+        "cadence": [
+          {
+            "direction": "rx",
+            "can_id": "0x181",
+            "frames": 294,
+            "mean_rate_hz": 19.999531759768164,
+            "median_gap_ms": 50.002502,
+            "p95_gap_ms": 50.068436,
+            "max_gap_ms": 50.227567
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x101",
+            "frames": 265,
+            "mean_rate_hz": 18.069471478104862,
+            "median_gap_ms": 59.8736805,
+            "p95_gap_ms": 60.041889100000006,
+            "max_gap_ms": 60.100203
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x102",
+            "frames": 265,
+            "mean_rate_hz": 18.06949132448486,
+            "median_gap_ms": 59.8627515,
+            "p95_gap_ms": 60.04569564999999,
+            "max_gap_ms": 60.117491
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x103",
+            "frames": 265,
+            "mean_rate_hz": 18.069482537258825,
+            "median_gap_ms": 59.849121499999995,
+            "p95_gap_ms": 60.046755700000006,
+            "max_gap_ms": 60.145669
+          }
+        ],
+        "x5_feedback_fresh": true,
+        "trunk_contacts": 0
+      },
+      "egress": {
+        "nonzero_physical_commands": 276,
+        "straight_displacement_m": 1.0000427606596993,
+        "direction": "forward",
+        "elapsed_sim_s": 13.900000000000006,
+        "cadence": [
+          {
+            "direction": "rx",
+            "can_id": "0x181",
+            "frames": 284,
+            "mean_rate_hz": 19.999651012450144,
+            "median_gap_ms": 50.001904,
+            "p95_gap_ms": 50.07165690000001,
+            "max_gap_ms": 50.306672
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x101",
+            "frames": 253,
+            "mean_rate_hz": 17.808946031491644,
+            "median_gap_ms": 59.898487,
+            "p95_gap_ms": 60.08577425000001,
+            "max_gap_ms": 60.164018
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x102",
+            "frames": 253,
+            "mean_rate_hz": 17.80900229584944,
+            "median_gap_ms": 59.8848665,
+            "p95_gap_ms": 60.08573255000001,
+            "max_gap_ms": 60.182794
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x103",
+            "frames": 253,
+            "mean_rate_hz": 17.809069322700637,
+            "median_gap_ms": 59.881923,
+            "p95_gap_ms": 60.101450899999996,
+            "max_gap_ms": 60.215328
+          }
+        ],
+        "x5_feedback_fresh": true,
+        "trunk_contacts": 0
+      }
+    },
+    "independent_stem_events": [
+      "break",
+      "established_grip",
+      "opened_grip"
+    ],
+    "fruit_events": {
+      "grip": "harvest_apple_8",
+      "detach": "harvest_apple_8",
+      "release": "harvest_apple_8"
+    },
+    "tray_after_exit": {
+      "fruit": "harvest_apple_8",
+      "inside_tray": true
+    },
+    "verified": true
+  },
+  {
+    "run_id": "20261130T121304_c4f11e7f",
+    "site": 709,
+    "policy": "rules",
+    "first_depth_dropout": false,
+    "prior_route_archives": 8,
+    "firmware_sha256": "ab4f61ee8ff35657ced66ea75567d33804d53fb453890ac7d24a78852bc00191",
+    "flash_verified": true,
+    "protected_workstation_unchanged": true,
+    "total_can_frames": 9042,
+    "legs": {
+      "ingress": {
+        "nonzero_physical_commands": 289,
+        "straight_displacement_m": 1.1244868691127952,
+        "direction": "forward",
+        "elapsed_sim_s": 14.6,
+        "cadence": [
+          {
+            "direction": "rx",
+            "can_id": "0x181",
+            "frames": 297,
+            "mean_rate_hz": 19.99959494469014,
+            "median_gap_ms": 50.0027385,
+            "p95_gap_ms": 50.08503925,
+            "max_gap_ms": 50.145918
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x101",
+            "frames": 266,
+            "mean_rate_hz": 17.92936570456099,
+            "median_gap_ms": 59.877139,
+            "p95_gap_ms": 60.064279,
+            "max_gap_ms": 60.199481
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x102",
+            "frames": 266,
+            "mean_rate_hz": 17.929370114052382,
+            "median_gap_ms": 59.86002,
+            "p95_gap_ms": 60.0778954,
+            "max_gap_ms": 60.208271
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x103",
+            "frames": 266,
+            "mean_rate_hz": 17.929348770193293,
+            "median_gap_ms": 59.855087,
+            "p95_gap_ms": 60.0931892,
+            "max_gap_ms": 60.234155
+          }
+        ],
+        "x5_feedback_fresh": true,
+        "trunk_contacts": 0
+      },
+      "egress": {
+        "nonzero_physical_commands": 276,
+        "straight_displacement_m": 0.9948407391003119,
+        "direction": "forward",
+        "elapsed_sim_s": 13.900000000000006,
+        "cadence": [
+          {
+            "direction": "rx",
+            "can_id": "0x181",
+            "frames": 284,
+            "mean_rate_hz": 19.999550020018322,
+            "median_gap_ms": 50.002793,
+            "p95_gap_ms": 50.068145400000006,
+            "max_gap_ms": 50.266052
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x101",
+            "frames": 255,
+            "mean_rate_hz": 17.98829081769508,
+            "median_gap_ms": 59.856891000000005,
+            "p95_gap_ms": 60.0735136,
+            "max_gap_ms": 60.182484
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x102",
+            "frames": 255,
+            "mean_rate_hz": 17.988254075037176,
+            "median_gap_ms": 59.845557,
+            "p95_gap_ms": 60.073892050000005,
+            "max_gap_ms": 60.194045
+          },
+          {
+            "direction": "tx",
+            "can_id": "0x103",
+            "frames": 255,
+            "mean_rate_hz": 17.988325165502356,
+            "median_gap_ms": 59.8411525,
+            "p95_gap_ms": 60.080277650000006,
+            "max_gap_ms": 60.198355
+          }
+        ],
+        "x5_feedback_fresh": true,
+        "trunk_contacts": 0
+      }
+    },
+    "independent_stem_events": [
+      "break",
+      "established_grip",
+      "opened_grip"
+    ],
+    "fruit_events": {
+      "grip": "harvest_apple_8",
+      "detach": "harvest_apple_8",
+      "release": "harvest_apple_8"
+    },
+    "tray_after_exit": {
+      "fruit": "harvest_apple_8",
+      "inside_tray": true
+    },
+    "verified": true
+  }
+]

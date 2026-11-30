@@ -1,0 +1,30 @@
+﻿archive,site,controller,outcome,first_depth_dropout,phase,agent_status,mobile_complete,departure_direction,tray_before_exit,tray_after_exit,refusal,has_plan,has_result,logged_tool_calls,online_decisions,online_request_wall_sum_s
+20261129DeepSeek340复测-b5xNid,340,legacy_or_other,other_mode_mobile_complete,False,tray_and_stow_verified,,True,reverse,True,True,,True,True,0,0,0
+20261129DeepSeek340现场回放-xylDAc,,legacy_or_other,verified_same_fruit,False,tray_and_stow_verified,verified,True,reverse,True,True,,False,True,5,5,10.615
+20261129DeepSeek340终端碰撞回归-v6d7u1q4,340,deepseek,verified_same_fruit,True,tray_and_stow_verified,verified,True,reverse,True,True,,True,True,10,10,14.646
+20261129DeepSeek709角度剔除复测-urpj9b5n,709,deepseek,stop_or_error,False,tray_and_stow_verified,picking,False,,True,,"Observed base left the certified forward arc: progress/lateral/heading=(0.22217438983023025, -0.01045942115815367, -0.21087283970445103), twist=(-0.013849747478355079, -0.034355853370116395)",True,True,8,8,7.552
+20261129DeepSeek全程340-KzmGfz,340,deepseek,verified_same_fruit,False,tray_and_stow_verified,verified,True,reverse,True,True,,True,True,7,7,7.301
+20261129DeepSeek全程340掉帧对照-m07nbew5,340,deepseek,verified_same_fruit,True,tray_and_stow_verified,verified,True,reverse,True,True,,True,True,9,9,7.319
+20261129DeepSeek全程709-84WhgJ,709,deepseek,launch_conflict_no_mission,False,startup,,,,,,Another orchard research capture is running,True,True,1,1,0.715
+20261129DeepSeek全程709候选预检-UOllwO,709,deepseek,stop_or_error,False,startup,awaiting_selection,False,,,,Expected one harvest tool call,True,True,1,1,0.536
+20261129DeepSeek全程709前进驶离-tj6Pef,709,deepseek,verified_same_fruit,False,tray_and_stow_verified,verified,True,forward,True,True,,True,True,9,9,7.106
+20261129DeepSeek全程709双候选-yFKMvv,709,deepseek,task_skipped,False,agent_skipped,skipped,False,,,,Steering prediction leaves the protected map clearance,True,True,4,4,4.553
+20261129DeepSeek全程709复测-hv79doah,709,deepseek,stop_or_error,False,startup,awaiting_selection,False,,,,Model requested an unavailable harvest tool,True,True,2,2,2.442
+20261129DeepSeek全程709多角度-uEvt5R,709,deepseek,task_skipped,False,agent_skipped,skipped,False,,,,Steering prediction leaves the protected map clearance,True,True,8,8,9.197
+20261129DeepSeek全程709换工位-LXz2L9,709,deepseek,task_skipped,False,agent_skipped,skipped,False,,,,"Observed base left the certified forward arc: progress/lateral/heading=(0.4345489075865469, -0.004856333498200431, -0.21088774803550514), twist=(-0.015015845680757547, -0.03522836526809744)",True,True,5,5,5.219
+20261129DeepSeek全程709搜寻复核-I4vHRM,709,deepseek,task_skipped,False,agent_skipped,skipped,False,,,,"Observed base left the certified forward arc: progress/lateral/heading=(0.13649528141995484, -0.06960294655227811, -0.21239105434737676), twist=(0.10333902920562796, -0.2505222585319446)",True,True,8,8,8.302
+20261129DeepSeek全程709搜寻恢复-Oi4eqV,709,deepseek,task_skipped,False,agent_skipped,skipped,False,,,,"Observed base left the certified forward arc: progress/lateral/heading=(0.44550847489839857, -0.006563604465799131, -0.21081085494003482), twist=(-0.011189003350896305, -0.04755021126670754)",True,True,10,10,11.667
+20261129DeepSeek全程709经验复测-7GTQS9,709,deepseek,task_skipped,False,agent_skipped,skipped,False,,,,Measured chassis left the protected map clearance,True,True,6,6,6.804
+20261129DeepSeek全程709腕部搜寻-nhEbkG,709,deepseek,task_skipped,False,agent_skipped,skipped,False,,,,"Observed base left the certified forward arc: progress/lateral/heading=(0.44821990838158704, -0.004605893550778178, -0.2116374431873087), twist=(-0.012161502227783765, -0.05662694792807732)",True,True,6,6,6.903
+20261129DeepSeek未知果位-OtVjCp,340,legacy_or_other,stop_or_error,False,startup,,False,,,,No reachable apple linked to multiple panorama observations during the approach,True,True,0,0,0
+20261129DeepSeek采摘-d9hKxr,,legacy_or_other,other_mode_mobile_complete,False,tray_and_stow_verified,,True,reverse,True,True,,False,True,0,0,0
+20261129DeepSeek闭环原地重拍-搬运预检拒绝-YSe0QC,340,legacy_or_other,task_skipped,False,agent_skipped,skipped,False,reverse,,,,True,True,5,5,7.13
+20261129DeepSeek闭环恢复验证-s2VYta,340,legacy_or_other,verified_same_fruit,False,tray_and_stow_verified,verified,True,reverse,True,True,,True,True,5,5,6.485
+20261129DeepSeek闭环正常对照-gtqlSt,340,legacy_or_other,task_skipped,False,agent_skipped,skipped,False,reverse,,,,True,True,4,4,5.629
+20261129DeepSeek闭环深度掉帧-xIbNFV,340,legacy_or_other,task_skipped,False,agent_skipped,skipped,False,reverse,,,,True,True,7,7,13.066
+20261129VLA纠偏-cQ1tM0,,legacy_or_other,no_result_file,False,,,,,,,,False,False,0,0,0
+20261129全景腕部采摘-tsJW36,,legacy_or_other,no_result_file,False,,,,,,,,False,False,0,0,0
+20261129本地规则709前进驶离-1hhvqq8q,709,rules,verified_same_fruit,False,tray_and_stow_verified,verified,True,forward,True,True,,True,True,10,0,0
+20261129本地规则全程340-qd0d3v9l,340,rules,verified_same_fruit,False,tray_and_stow_verified,verified,True,reverse,True,True,,True,True,7,0,0
+deepseek340,340,deepseek,verified_same_fruit,True,tray_and_stow_verified,verified,True,reverse,True,True,,True,True,10,10,10.703
+rules340,340,rules,verified_same_fruit,True,tray_and_stow_verified,verified,True,reverse,True,True,,True,True,10,0,0

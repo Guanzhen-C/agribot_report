@@ -1,0 +1,9 @@
+﻿archive,physical_can,ingress_sim_s,park_to_grip_sim_s,grip_to_detachment_sim_s,detach_to_jaws_open_sim_s,jaws_open_to_stowed_sim_s,exit_sim_s,ingress_to_last_verification_sim_s,ingress_to_last_exit_odom_sim_s,online_decisions,sum_online_wall_s,median_online_wall_s,max_online_wall_s,exit_start_event_sim_s,verified
+deepseek340,False,14.399999999999999,58.81,1.161,22.954,10.575,35.599999999999994,146.3,,10,10.703,0.956,2.23,114.4,True
+rules340,False,14.399999999999999,52.305,1.169,22.751,10.575,35.69999999999999,139.0,,0,0,,,107.0,True
+20261129DeepSeek全程340-KzmGfz,False,14.499999999999998,38.11,1.169,22.446,10.575,35.599999999999994,127.1,,7,7.301,0.815,2.682,95.6,True
+20261129本地规则全程340-qd0d3v9l,False,14.399999999999999,35.424,1.021,22.48,10.375,35.7,121.5,,0,0,,,89.5,True
+20261129DeepSeek全程709前进驶离-tj6Pef,False,14.299999999999999,64.174,1.086,17.566,16.074,13.799999999999997,129.4,,9,7.106,0.81,1.251,119.7,True
+20261129本地规则709前进驶离-1hhvqq8q,False,14.6,46.385,1.156,18.384,10.675,13.799999999999997,107.1,,0,0,,,97.4,True
+20261129DeepSeek709角度剔除复测-urpj9b5n,False,20.5,68.108,1.162,19.955,17.475,,,,8,7.552,0.861,1.756,133.8,False
+20261129DeepSeek全程709搜寻恢复-Oi4eqV,False,14.9,,,,,,,,10,11.667,0.916,3.938,129.1,False
