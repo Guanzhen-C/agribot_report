@@ -12,7 +12,7 @@ fastlio_odom_bridge:
     is_simulation: false
     base_to_body_xyz:
     - 0.14249998331069946
-    - 5.685561532686734e-08
+    - 5.6855622432294695e-08
     - 0.14299964904785156
     base_to_body_rpy:
     - 0.0005724239745177329

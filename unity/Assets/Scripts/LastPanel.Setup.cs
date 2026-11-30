@@ -123,7 +123,7 @@ public partial class LastPanel
         foreach (var option in componentOptions) option.Button.interactable = true;
         if (fixedRoute && selectedAlgorithm?.Id == fixedScene.fixedAlgorithmId)
         {
-            algorithmDetailTitle.text = "Car3 / 已验证固定配置";
+            algorithmDetailTitle.text = "Car3 / 伏羲农场";
             algorithmLocalizationValue.text = "KF-GINS";
             algorithmPlannerValue.text = "Smac（差速State Lattice）";
             algorithmRouteValue.text = "预设104个经停点";

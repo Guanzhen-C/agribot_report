@@ -191,7 +191,8 @@ public class MainPanel : MonoBehaviour
     {
         explodedView?.Close();
         if (visibleCar == null) throw new InvalidOperationException("请先选择车辆。");
-        if (HilImplementLibrary.Supports(AssistantConversation.State.implement))
+        if (HilImplementLibrary.Supports(AssistantConversation.State.implement) &&
+            !(FarmScenarioCatalog.Selected?.RequiresFuxiSprayer == true && AssistantConversation.State.implement == "hil_sprayer"))
             throw new InvalidOperationException("该机具当前只接入HIL，请使用启动HIL仿真。");
         if (Time.time - selectedAt < bounceDuration)
             throw new InvalidOperationException("请等待车辆展示动画结束后再导出。");

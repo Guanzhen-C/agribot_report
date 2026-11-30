@@ -33,6 +33,6 @@ rtk_map_initializer:
     maximum_georeference_yaw_rmse_deg: 2.0
     allow_unvalidated_georeference_yaw: true
     base_to_master_antenna_m:
-    - 0.14249995350837708
-    - 0.2952585220336914
-    - 0.784759521484375
+    - 0.119999960064888
+    - 0.15000003576278687
+    - 0.2348003387451172

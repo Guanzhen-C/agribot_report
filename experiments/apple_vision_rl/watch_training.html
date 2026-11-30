@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmolVLA 训练监看</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f7f8f6; --fg: #18231f; --muted: #4c5f55; --grid: #dce3de; --active: #12755a; --avg: #bad1c8; --error: #995416; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #171d1a; --fg: #e6eee9; --muted: #acbfb2; --grid: #384741; --active: #78dabb; --avg: #627c71; --error: #efad6b; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px system-ui,sans-serif; font-variant-numeric: tabular-nums; }
+  main { max-width: 1060px; padding: 30px 22px 40px; margin: auto; }
+  header, .section-head, .metrics { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+  h1 { font-size: 25px; margin: 0; } h2 { font-size: 18px; margin: 0; }
+  small, #status, output { color: var(--muted); }
+  output { display: block; margin-top: 10px; overflow-wrap: anywhere; }
+  progress { accent-color: var(--active); width: 100%; height: 7px; margin: 14px 0; }
+  section { border-top: 1px solid var(--grid); padding-top: 16px; margin-top: 20px; }
+  .canvas { width: 100%; min-height: 160px; }
+  svg { display: block; width: 100%; height: auto; max-height: 320px; overflow: visible; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); margin-top: 9px; }
+  .legend i { display: inline-block; width: 16px; border-top: 2px solid var(--active); vertical-align: middle; margin-right: 5px; }
+  .legend .raw { border-color: var(--avg); }
+  .range { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  .range label { position: relative; }
+  .range input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .range span { display: block; padding: 4px 10px; border: 1px solid transparent; border-radius: 5px; color: var(--muted); }
+  .range input:checked + span { border-color: var(--active); color: var(--fg); }
+  .range input:focus-visible + span { outline: 2px solid var(--active); outline-offset: 2px; }
+  .empty { padding: 42px 8px; color: var(--muted); }
+  .stale { color: var(--error) !important; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>SmolVLA 训练监看</h1><span id="status" aria-live="polite">正在读取训练记录</span></header>
+  <div class="metrics"><output id="progress">正式训练</output><output id="time"></output></div>
+  <progress id="meter" aria-label="训练进度" max="40000" value="0"></progress>
+  <section><div class="section-head"><h2>训练损失</h2><small id="loss-value"></small>
+    <fieldset class="range" aria-label="训练损失显示范围"><label><input type="radio" name="range" value="recent" checked><span>最近 250 步</span></label><label><input type="radio" name="range" value="all"><span>全程</span></label></fieldset>
+  </div>
+    <div class="legend"><span><i class="raw"></i><span id="training-unit">记录批次</span></span><span><i></i>最近 10 个记录点均值</span><span id="since"></span></div>
+    <div id="loss" class="canvas"></div></section>
+  <section><div class="section-head"><h2>留出树位验证误差</h2><small id="validation-value"></small></div>
+    <div class="legend"><span><i></i>四步末端平均误差（毫米）</span></div>
+    <div id="validation" class="canvas"></div></section>
+</main>
+<script>
+  const byId = (name) => document.getElementById(name);
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const labels = {running: '训练运行中', stopped: '训练进程已结束', unavailable: '连接暂不可用', loading: '正在读取训练记录'};
+  const format = new Intl.NumberFormat('zh-CN');
+  let snapshot = null;
+
+  function element(kind, attrs, text) {
+    const node = document.createElementNS(svgNS, kind);
+    Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function chart(id, series, accent, precision, empty, description, maxStep, minStep = 0) {
+    const target = byId(id);
+    if (!series[0].length) {
+      const message = document.createElement('div');
+      message.className = 'empty'; message.textContent = empty;
+      target.replaceChildren(message);
+      return;
+    }
+    const W = Math.max(280, target.clientWidth), H = W < 480 ? 218 : 245;
+    const L = W < 480 ? 49 : 61, R = W - 22, top = 12, bottom = H - 33;
+    const max = Math.max(...series.flat().map((p) => p[1]), precision === 0 ? 1 : 0.01) * 1.08;
+    const end = Math.max(maxStep, minStep + 1);
+    const x = (step) => L + (step - minStep) / (end - minStep) * (R - L);
+    const y = (value) => bottom - value / max * (bottom - top);
+    const node = element('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': description});
+    for (let i = 0; i <= 4; i++) {
+      const v = max * i / 4, Y = y(v);
+      node.append(element('line', {x1: L, x2: R, y1: Y, y2: Y, stroke: 'var(--grid)'}));
+      node.append(element('text', {x: L-8, y: Y+4, fill: 'var(--muted)', 'text-anchor':'end', 'font-size': 12}, v.toFixed(precision)));
+    }
+    const ticks = W < 480 ? 3 : 5;
+    for (let i = 0; i <= ticks; i++) {
+      const step = Math.round(minStep + (end-minStep) * i / ticks), X = x(step);
+      node.append(element('text', {x: X, y: H-11, fill: 'var(--muted)', 'text-anchor': i===ticks ? 'end' : i===0 ? 'start' : 'middle', 'font-size': 12}, format.format(step)));
+    }
+    series.forEach((points, i) => {
+      const color = accent[i];
+      if (points.length > 1) node.append(element('polyline', {points: points.map(([a,b]) => `${x(a)},${y(b)}`).join(' '), fill:'none', stroke:color, 'stroke-width':i===0 && series.length>1 ? 1.6 : 2.5, 'stroke-linejoin':'round', 'stroke-linecap':'round'}));
+      if (series.length===1 || points.length===1) points.forEach(([n,v]) => {
+        const dot = element('circle', {cx:x(n), cy:y(v), r:4, fill:color});
+        dot.append(element('title', {}, `${format.format(n)} 步：${v.toFixed(precision === 0 ? 2 : precision)}`)); node.append(dot);
+      });
+    });
+    if (id === 'loss') {
+      const guide = element('line', {y1:top, y2:bottom, stroke:'var(--muted)', visibility:'hidden'});
+      const marker = element('circle', {r:4, fill:'var(--active)', visibility:'hidden'});
+      node.append(guide, marker);
+      node.addEventListener('pointermove', (event) => {
+        const px = (event.clientX - node.getBoundingClientRect().left) * W / node.getBoundingClientRect().width;
+        const wanted = minStep + (px - L) * (end-minStep) / (R - L);
+        const [step, value] = series[0].reduce((a,b) => Math.abs(a[0]-wanted) <= Math.abs(b[0]-wanted) ? a : b);
+        guide.setAttribute('x1', x(step)); guide.setAttribute('x2', x(step)); guide.removeAttribute('visibility');
+        marker.setAttribute('cx', x(step)); marker.setAttribute('cy', y(value)); marker.removeAttribute('visibility');
+        byId('loss-value').textContent = `${format.format(step)} 步 · ${value.toFixed(5)}`;
+      });
+      node.addEventListener('pointerleave', () => {
+        guide.setAttribute('visibility','hidden'); marker.setAttribute('visibility','hidden');
+        const [step, value] = series[0].at(-1);
+        byId('loss-value').textContent = `${format.format(step)} 步 · ${value.toFixed(5)}`;
+      });
+    }
+    target.replaceChildren(node);
+  }
+
+  function display(data) {
+    snapshot = data;
+    const train = data.training, validation = data.validation;
+    const latest = train.at(-1), checked = validation.at(-1), end = latest?.[0] ?? 0;
+    const status = byId('status');
+    status.textContent = labels[data.status] ?? labels.unavailable;
+    status.classList.toggle('stale', data.status === 'unavailable');
+    byId('time').textContent = data.updated ? `最近读取 ${new Date(data.updated).toLocaleTimeString('zh-CN', {hour12: false})}` : '';
+    const total = data.config.steps ?? 40000;
+    byId('progress').textContent = `${format.format(end)} / ${format.format(total)} 步${data.config.world ? ` · ${data.config.world} 张 GPU` : ''}`;
+    byId('meter').max = total; byId('meter').value = end;
+    byId('loss-value').textContent = latest ? `${format.format(end)} 步 · ${latest[1].toFixed(5)}` : '';
+    const perStep = data.config.log_every === 1;
+    byId('training-unit').textContent = perStep ? '逐步损失（四卡均值）' : '记录批次';
+    byId('since').textContent = perStep && data.config.start_step ? `从第 ${format.format(data.config.start_step + 1)} 步开始逐步记录` : '';
+    byId('validation-value').textContent = checked ? `${checked[1].toFixed(2)} 毫米 · ${format.format(checked[0])} 步` : '';
+    const average = train.map(([step], i) => {
+      const points = train.slice(Math.max(0,i-9), i+1);
+      return [step, points.reduce((a, p) => a + p[1], 0) / points.length];
+    });
+    const range = document.querySelector('input[name="range"]:checked').value;
+    const start = range === 'recent' && perStep ? Math.max(data.config.start_step ?? 0, end - 249) : 0;
+    const shown = (points) => points.filter(([step]) => step >= start);
+    chart('loss', [shown(train), shown(average)], ['var(--avg)', 'var(--active)'], 2, '尚无正式训练损失记录', '正式训练损失按优化步数绘制', end, start);
+    chart('validation', [validation], ['var(--active)'], 0, '等待正式检查点的留出数据验证', '留出树位四步末端平均误差按优化步数绘制', Math.max(end, checked?.[0] ?? 0));
+  }
+
+  async function update() {
+    try {
+      const response = await fetch('/metrics.json', {cache:'no-store'});
+      if (!response.ok) throw new Error('metrics unavailable');
+      display(await response.json());
+    } catch {
+      if (snapshot) display({...snapshot, status:'unavailable'});
+      else byId('status').textContent = labels.unavailable;
+    }
+  }
+  update();
+  setInterval(update, 550);
+  for (const input of document.querySelectorAll('input[name="range"]')) input.addEventListener('change', () => { if (snapshot) display(snapshot); });
+  window.addEventListener('resize', () => { if (snapshot) display(snapshot); });
+</script>
+</body>
+</html>

@@ -27,7 +27,7 @@
     </visual>
   </link>
   <joint name="imu_mount_joint" type="fixed">
-    <origin xyz="0.142499983311 5.68556153269e-08 0.142999649048" rpy="0.000572423974518 -0.00913954898715 -2.61600075646e-06" />
+    <origin xyz="0.142499983311 5.68556224323e-08 0.142999649048" rpy="0.000572423974518 -0.00913954898715 -2.61600075646e-06" />
     <parent link="base_link" />
     <child link="imu_link" />
   </joint>
@@ -39,7 +39,7 @@
     </visual>
   </link>
   <joint name="lidar_mount_joint" type="fixed">
-    <origin xyz="0.479999959469 3.54528566504e-08 0.232999801636" rpy="-0.00764848850667 -0.00183566124178 7.020000794e-06" />
+    <origin xyz="0.479999959469 3.54528637558e-08 0.232999801636" rpy="-0.00764848850667 -0.00183566124178 7.020000794e-06" />
     <parent link="base_link" />
     <child link="lidar_link" />
   </joint>
@@ -51,13 +51,13 @@
     </visual>
   </link>
   <joint name="right_camera_mount_joint" type="fixed">
-    <origin xyz="0.575500011444 4.62625813213e-08 0.153999328613" rpy="0 0 0" />
+    <origin xyz="0.575499951839 4.62625813213e-08 0.153999328613" rpy="0 0 0" />
     <parent link="base_link" />
     <child link="right_camera_link" />
   </joint>
   <link name="right_camera_optical_frame" />
   <joint name="right_camera_measurement_joint" type="fixed">
-    <origin xyz="2.5449002905e-09 4.62625813213e-08 0" rpy="-1.57079637051 0 -1.57079637051" />
+    <origin xyz="-5.70597578076e-08 4.62625813213e-08 0" rpy="-1.57079637051 0 -1.57079637051" />
     <parent link="right_camera_link" />
     <child link="right_camera_optical_frame" />
   </joint>
@@ -69,20 +69,20 @@
     </visual>
   </link>
   <joint name="rtk_master_mount_joint" type="fixed">
-    <origin xyz="0.142499953508 0.295258522034 0.784759521484" rpy="0 0 0" />
+    <origin xyz="0.119999960065 0.150000035763 0.234800338745" rpy="0 0 0" />
     <parent link="base_link" />
     <child link="rtk_link" />
   </joint>
   <link name="rtk_secondary_link">
   </link>
   <joint name="rtk_secondary_mount_joint" type="fixed">
-    <origin xyz="0.142499953508 -0.295258462429 0.784759521484" rpy="0 0 0" />
+    <origin xyz="0.119999967515 -0.149999976158 0.234800338745" rpy="0 0 0" />
     <parent link="base_link" />
     <child link="rtk_secondary_link" />
   </joint>
   <link name="front_left_steering_link" />
   <joint name="front_left_steering_joint" type="revolute">
-    <origin xyz="0.52584695816 0.294999092817 0.00139999389648" rpy="0 0 0" />
+    <origin xyz="0.52584695816 0.294999092817 0.00140190124512" rpy="0 0 0" />
     <parent link="base_link" />
     <child link="front_left_steering_link" />
     <axis xyz="0 0 1" />
@@ -109,7 +109,7 @@
   </joint>
   <link name="front_right_steering_link" />
   <joint name="front_right_steering_joint" type="revolute">
-    <origin xyz="0.527324318886 -0.29499900341 0.00139999389648" rpy="0 0 0" />
+    <origin xyz="0.527324318886 -0.29499900341 0.00140190124512" rpy="0 0 0" />
     <parent link="base_link" />
     <child link="front_right_steering_link" />
     <axis xyz="0 0 1" />
@@ -148,7 +148,7 @@
     </collision>
   </link>
   <joint name="rear_left_wheel_joint" type="continuous">
-    <origin xyz="-3.08463832255e-08 0.294999986887 0" rpy="0 0 0" />
+    <origin xyz="-3.08463938836e-08 0.294999986887 1.90734863281e-06" rpy="0 0 0" />
     <parent link="base_link" />
     <child link="rear_left_wheel_link" />
     <axis xyz="0 1 0" />
@@ -167,7 +167,7 @@
     </collision>
   </link>
   <joint name="rear_right_wheel_joint" type="continuous">
-    <origin xyz="-2.36684734034e-08 -0.294999957085 -1.90734863281e-06" rpy="0 0 0" />
+    <origin xyz="-2.36684858379e-08 -0.294999957085 0" rpy="0 0 0" />
     <parent link="base_link" />
     <child link="rear_right_wheel_link" />
     <axis xyz="0 1 0" />
@@ -285,7 +285,7 @@
   <joint name="manipulator_mount_joint" type="fixed">
     <parent link="base_link" />
     <child link="manipulator_link_base" />
-    <origin xyz="0.2523272038 0.0009719826048 0.14021492" rpy="0 2.384185791e-07 1.131907794e-07" />
+    <origin xyz="0.2523272038 0.0009719826048 0.1402168274" rpy="0 2.384185791e-07 1.131907794e-07" />
   </joint>
   <joint name="manipulator_joint1" type="revolute">
     <parent link="manipulator_link_base" />

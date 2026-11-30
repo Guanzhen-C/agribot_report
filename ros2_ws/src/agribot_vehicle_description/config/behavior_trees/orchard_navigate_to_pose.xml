@@ -1,0 +1,16 @@
+<root main_tree_to_execute="OrchardRoute">
+  <BehaviorTree ID="OrchardRoute">
+    <RecoveryNode number_of_retries="3" name="OrchardRecovery">
+      <PipelineSequence name="PlanAndTrackWaypoint">
+        <GoalUpdatedController>
+          <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+        </GoalUpdatedController>
+        <FollowPath path="{path}" controller_id="FollowPath" goal_checker_id="goal_checker"/>
+      </PipelineSequence>
+      <RoundRobin name="RecoverWithCollisionCheckedMotion">
+        <BackUp backup_dist="0.40" backup_speed="0.15" time_allowance="6.0"/>
+        <Wait wait_duration="2.0"/>
+      </RoundRobin>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>

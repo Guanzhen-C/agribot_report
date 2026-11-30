@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "documents": [
+    {
+      "file": "01_农机控制器硬件在环测试需求规格说明_V2.3.docx",
+      "pages": 15,
+      "sha256": "cd8afa2d37b17f5510fbd14ab6f4103d3be59011bc1092a34ae96fae59da5d67"
+    },
+    {
+      "file": "02_2026042-01 农机控制器测试用例_V1.8.docx",
+      "pages": 111,
+      "sha256": "e58328d60cb616ff98f62d55052a089368386eb3ffba7e235c16ffff11330594"
+    },
+    {
+      "file": "03_农机控制器硬件在环测试报告_V1.0.docx",
+      "pages": 44,
+      "sha256": "9076a83aedb73a7cf2fafad9ac9bed0cd29a7e8a478818b367870493c46adafd"
+    }
+  ],
+  "case_count": 30,
+  "profile_checks": 103,
+  "case_form_preserved": true,
+  "concrete_operations": true,
+  "three_way_traceability": true,
+  "measured_results_matched": true,
+  "pdf_files": 0
+}

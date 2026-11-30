@@ -26,6 +26,7 @@ namespace Agribot.VehicleConfiguration.Tests
                 fixedAlgorithmId = "stvl_off_navsat_smac_hybrid_rpp" };
             File.WriteAllText(Path.Combine(directory, "catalog.json"), JsonUtility.ToJson(new Catalog { scenarios = new[] { scene } }));
             Environment.SetEnvironmentVariable("AGRIBOT_SCANNED_SCENE_ROOT", directory);
+            AssistantConversation.Reset();
             FarmScenarioCatalog.ResetSelection();
             FarmScenarioCatalog.SelectedId = scene.id;
         }
@@ -33,6 +34,7 @@ namespace Agribot.VehicleConfiguration.Tests
         [TearDown] public void Cleanup()
         {
             Environment.SetEnvironmentVariable("AGRIBOT_SCANNED_SCENE_ROOT", previousRoot);
+            AssistantConversation.Reset();
             FarmScenarioCatalog.ResetSelection();
             Directory.Delete(directory, true);
         }
@@ -45,10 +47,12 @@ namespace Agribot.VehicleConfiguration.Tests
 
         [Test] public void SelectedFarmStartsFixedRouteWithoutManualGoals()
         {
+            AssistantConversation.State.implement = "hil_sprayer";
             Assert.That(FarmScenarioCatalog.Selected.name, Is.EqualTo("伏羲农场"));
             Assert.That(FarmScenarioCatalog.Selected.HasFixedRoute, Is.True);
             string arguments = Build().Arguments;
             Assert.That(arguments, Does.Contain(" --simulation-profile "));
+            Assert.That(arguments, Does.Contain(" --fuxi-sprayer"));
             Assert.That(arguments, Does.Contain(" --run-waypoints true"));
             Assert.That(arguments, Does.Contain(" --controller \"rpp\""));
             Assert.That(arguments, Does.Contain(" --localization \"navsat\""));
@@ -56,10 +60,20 @@ namespace Agribot.VehicleConfiguration.Tests
 
         [Test] public void OtherControllerDoesNotMasqueradeAsTheAcceptedProfile()
         {
+            AssistantConversation.State.implement = "hil_sprayer";
             string arguments = Build("navsat_mppi").Arguments;
             Assert.That(arguments, Does.Contain(" --simulation-profile "));
             Assert.That(arguments, Does.Contain(" --run-waypoints true"));
             Assert.That(arguments, Does.Contain(" --controller \"mppi\""));
+        }
+
+        [TestCase("none")]
+        [TestCase("hil_shredder")]
+        public void FuxiRequiresTheSprayerAndRejectsOtherImplements(string implement)
+        {
+            AssistantConversation.State.implement = implement;
+            var error = Assert.Throws<TargetInvocationException>(() => Build());
+            Assert.That(error.InnerException.Message, Does.Contain("风送植保机"));
         }
 
         [Test] public void OtherVehicleIsRejectedInsteadOfBeingSilentlyReplaced()

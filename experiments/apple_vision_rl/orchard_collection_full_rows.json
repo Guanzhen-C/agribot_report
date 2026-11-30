@@ -1,0 +1,14 @@
+[
+  {"name":"row3145153_left", "background":[145,153], "park":[7.792,31.441,3.141592653589793], "camera_origin":[0.18,0.05,0.54], "side":"left", "offset_mm":-4, "split":"train"},
+  {"name":"row3145153_right", "background":[145,153], "park":[7.792,31.441,3.141592653589793], "camera_origin":[0.18,0.05,0.54], "side":"right", "offset_mm":4, "split":"train"},
+  {"name":"row343738_left", "background":[37,38], "park":[25.218,34.479,3.141592653589793], "camera_origin":[0.18,0.05,0.54], "side":"left", "offset_mm":4, "split":"train"},
+  {"name":"row343738_right", "background":[37,38], "park":[25.218,34.479,3.141592653589793], "camera_origin":[0.18,0.05,0.54], "side":"right", "offset_mm":-4, "split":"train"},
+  {"name":"row31142202_left", "background":[142,202], "park":[19.194,31.656,3.141592653589793], "camera_origin":[0.18,0.05,0.54], "side":"left", "offset_mm":-8, "split":"train"},
+  {"name":"row31142202_right", "background":[142,202], "park":[19.194,31.656,3.141592653589793], "camera_origin":[0.18,0.05,0.54], "side":"right", "offset_mm":8, "split":"train"},
+  {"name":"row34188_left", "background":[88,89], "park":[14.152,34.225,3.141592653589793], "camera_origin":[0.16,0.08,0.55], "side":"left", "offset_mm":0, "split":"train"},
+  {"name":"row34188_right", "background":[88,89], "park":[14.152,34.225,3.141592653589793], "camera_origin":[0.16,0.08,0.55], "side":"right", "offset_mm":0, "split":"train"},
+  {"name":"row343133_left", "background":[31,33], "park":[34.041,34.337,3.141592653589793], "camera_origin":[0.18,0.05,0.54], "side":"left", "offset_mm":4, "split":"holdout"},
+  {"name":"row343133_right", "background":[31,33], "park":[34.041,34.337,3.141592653589793], "camera_origin":[0.18,0.05,0.54], "side":"right", "offset_mm":-4, "split":"holdout"},
+  {"name":"row34326_left", "background":[3,26], "park":[28.362,34.836,3.141592653589793], "camera_origin":[0.12,0.10,0.54], "side":"left", "offset_mm":-4, "split":"holdout"},
+  {"name":"row34326_right", "background":[3,26], "park":[28.362,34.836,3.141592653589793], "camera_origin":[0.12,0.10,0.54], "side":"right", "offset_mm":4, "split":"holdout"}
+]

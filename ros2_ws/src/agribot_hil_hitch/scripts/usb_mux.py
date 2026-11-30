@@ -8,7 +8,9 @@ import signal
 import struct
 import time
 
-from agribot_hil_apple.isobus_can_mux import Decoder, Frame, open_virtual, open_zqwl, packet, pgn
+from agribot_hil_apple.isobus_can_mux import (
+    BENCH_USB_PRODUCTS, DEFAULT_SERIAL, Decoder, Frame, open_virtual, open_zqwl, packet, pgn,
+)
 from agribot_hil_apple.async_trace import AsyncTrace
 from wire import DRIVE, DRIVE_STATE, decode_drive, validate
 
@@ -31,10 +33,11 @@ def allowed(frame, outbound):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--interface', default='vcan74')
-    parser.add_argument('--port', default='/dev/serial/by-id/usb-ZQWL-CANFD_ZQWL-CANFD_966960660237-if00')
-    parser.add_argument('--serial', default='966960660237')
+    parser.add_argument('--port')
+    parser.add_argument('--serial', choices=BENCH_USB_PRODUCTS, default=DEFAULT_SERIAL)
     parser.add_argument('--trace', type=Path, required=True)
     args = parser.parse_args()
+    args.port = args.port or f'/dev/serial/by-id/usb-ZQWL-CANFD_ZQWL-CANFD_{args.serial}-if00'
     if args.interface != 'vcan74':
         raise ValueError('Use the dedicated hitch virtual interface, not the old vcan73')
     args.trace.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "bench": "HP OMEN and isolated RDK X5",
+  "requirements_release": "V2.3 (recorder fields V2.2 unchanged)",
+  "pc_ui_revision": "f909023 UI-only update on the existing HP player; the five reference runs are unchanged",
+  "x5_root": "/home/sunrise/agribot_app_hil_ws",
+  "x5_can_device": "/dev/serial/by-id/usb-ZQWL-CANFD_ZQWL-CANFD_966960660237-if00",
+  "pc_files": {
+    "tools/hil_recording/requirements.json": "4319d02d4913ccdeda4b304608148bf50e7263be946eaa5502319f9fa27cb432",
+    "tools/hil_recording/service.py": "1f93948ff0a33578494c330267c43b9b2eac46b1fc605e3eddcdde1ddd20d4e9",
+    "tools/hil_recording/audit.py": "47a632161cbd193fdb1652cc800e8e3652336ce25d244a2e056ec229e46f2b89",
+    "tools/hil_recording/end_work.py": "6225ab9ad3faf63139cfbeb3f486b8478132009f84766cdb6381efe16ec66d42",
+    "tools/hil/backend.py": "4b54dac27e56d13fd5a3909ad46a53b871d13561ccc61e5f9d32e50539e8f746",
+    "tools/hil/workflow.py": "34c768f284efc226c587dea35079867ccaef9467c9bc96997ee71a1af0103da6",
+    "tools/hil/cli.py": "bd1813ffec2780cdae641946c2957a466ea6ee94074ef6b595646374add8d422",
+    "tools/hil/agent.py": "7ee15672d2ac83e62538fea9c917954b1013d46b0ff22de39c4b58245f39b23d",
+    "tools/hil/admin_bus.py": "0905da68d1e139db6d28daf298c3a1b04c3bd35fae5d131675589ed6a689ec3a",
+    "tools/hil/flash_output.py": "bd4d6b8e4731ec6422e75b448e19ed9945e5e097364475973e1f52d177fef989",
+    "tools/hil/config.py": "51239a48655baeae7ccd15199735e0d35321bf69d848e42eb1c4ae0cc73bcc78",
+    "tools/hil/ros_control.py": "a08380fc75ea8648f676f54a951303a4d2b32b4d960ff307e21242c8cf6e62d8",
+    "tools/hil/qualify.py": "0dd80d831cba00bfa1ad05b7fb15f96464de595e872b43f5e0a6aaca51dc007b",
+    "tools/hil/catalog.py": "5f6734fed1e70ee6cc498ff933c90d1377f9da896a9d419af8729930c1630ac9",
+    "unity/Assets/AgribotConfig/Resources/hil_profiles.json": "a5f8942bf8475595f381491ab32c0dd0ebbd3e3bc06891e5334be070d2bf7dae",
+    "dist/unity/AgribotConfigurator.x86_64": "8a95e70163450ab284df643bf2954419c49b0464a64b39a13f336d39fa05b943",
+    "dist/unity/AgribotConfigurator_Data/Managed/Assembly-CSharp.dll": "a0aef4d4562eaedffeff468fffeb859cc52a0dce0659d319daecb2e1b1aa2f13",
+    "dist/unity/AgribotConfigurator_Data/resources.assets": "5375b8bf30e936f4405b55944d5a61dce66065969e31829115709cf2b700463f",
+    "dist/unity/start_agribot_configurator.sh": "941d505555b9061bae859cd84066f614e47a485f2d7ebb07be734e830e0ab9c4",
+    ".local/hil/plugins/libagribot_hil_diff_drive.so": "536a4609461222230c55bbd65220f43fcd59309eacd77e8ccc514d10d8ef27d0",
+    "docs/deliverables/20261116_hil_retest/observe_run.py": "ae814506f9670d7afd0f765bfa54f0f4f5a0bb81f34dc516d48715fd34e11f28",
+    "docs/deliverables/20261116_hil_retest/terminal_hold.py": "41e1733782579f869c9d85533ef2ff4001f598d7d18f5f57136f2e327cd167f6",
+    "docs/deliverables/20261116_hil_retest/pose_audit.py": "cd1e4f45f3032a76515e69df2e36012d86e17034fee74735423ead9c76c1c96a",
+    "docs/deliverables/20261116_hil_retest/postcheck.py": "528fa83300b537d853972f9ea3981027757cd90905b5054d407811d10b9133b5",
+    "docs/deliverables/20261116_hil_retest/sensor_audit.py": "b266599bb520621e9ad27af1f5da7e7f65d054f6e64174aebe864d887ebe1639",
+    "docs/deliverables/20261116_hil_retest/harrow_history.py": "818a465b1970875176f7ebcd131c5b611fe851b6cc2608f839a272d38ba90640",
+    "docs/deliverables/20261116_hil_retest/runtime_attestation.py": "dc4cd6c7fd88ede2be84e047ae5f37ed621d5bf5cf6dff546741e1a2bdd31c08",
+    "docs/deliverables/20261116_hil_retest/review_apple.py": "f4ce026e8069aaed8354291dc0ef0329b99198054ceb8f43636a89f52f548816",
+    ".local/hil/runtime/ackermann_apple/world.sdf": "49af1e4a09a19a2b7feae97303f1510621b69d4db939c93134cafd7df6a3f3b7",
+    ".local/hil/runtime/tracked_sprayer/world.sdf": "9443132fb6fae682c55a8b326ab913f5b896c18b9c4374ad9e214e9308ab6a0e",
+    ".local/hil/runtime/tracked_shredder/world.sdf": "9443132fb6fae682c55a8b326ab913f5b896c18b9c4374ad9e214e9308ab6a0e",
+    ".local/hil/runtime/tractor_harrow/world.sdf": "95b9f6c7db6c44e000af33ec97311ffa210ec06d3b468089090f4a217ce7982e"
+  },
+  "x5_preflight_files": {
+    "ros2_ws/src/agribot_hil_apple/agribot_hil_apple/navigation.py": "b738ae485e9ba10017340d2e55ad39426c4678ec1f411fad9a9ed4f1628ef0d4",
+    "install/agribot_hil_apple/lib/python3.10/site-packages/agribot_hil_apple/navigation.py": "b738ae485e9ba10017340d2e55ad39426c4678ec1f411fad9a9ed4f1628ef0d4",
+    "ros2_ws/src/agribot_hil_hitch/scripts/mission.py": "803a750fa6c6b5d79c112072a49714fdb15a90419f75ebc9679b5b708909f4eb",
+    "tools/hil/agent.py": "7ee15672d2ac83e62538fea9c917954b1013d46b0ff22de39c4b58245f39b23d",
+    "install/fast_livo/lib/fast_livo/fastlivo_mapping": "5976077b15b4e71275285f40b4cbb944f48250d4c7e21743ab55d5ce8b91226b",
+    "runtime/ackermann_apple/rdk/nav2.yaml": "3f28064e7db59a000ddf720ca12d06a4d5de52bd09aac9a163259d8fb3c6ceba",
+    "runtime/ackermann_apple/rdk/map.pgm": "82d9495b00e370eaeac85914df101bcd40340551e6f62eff978ee4209616ea81",
+    "runtime/ackermann_apple/rdk/mission.json": "c89ec9e91112ce2d3b75cbbb5014295a70537c60d128b85d9deab6247598ef8f",
+    "runtime/tracked_sprayer/rdk/nav2.yaml": "a310838da8cc6abad7ca17f626da1d360fccef3d690574554b4f7c9794d44ab9",
+    "runtime/tracked_sprayer/rdk/map.pgm": "82d9495b00e370eaeac85914df101bcd40340551e6f62eff978ee4209616ea81",
+    "runtime/tracked_sprayer/rdk/mission.json": "c2d93db3115530cca4b942ee1a9b90cda00439867a26295d85e10f9d6435b81a",
+    "runtime/tracked_shredder/rdk/nav2.yaml": "a310838da8cc6abad7ca17f626da1d360fccef3d690574554b4f7c9794d44ab9",
+    "runtime/tracked_shredder/rdk/map.pgm": "82d9495b00e370eaeac85914df101bcd40340551e6f62eff978ee4209616ea81",
+    "runtime/tracked_shredder/rdk/mission.json": "1446a93c5aa4724bcd9f1d4965dc3b1f1f6a75e014ed016fa96ea212b3d854bb",
+    "runtime/tractor_harrow/rdk/nav2.yaml": "2cfe2139145489a9c7aab1963cbbbfd0cbe918550a45807c5c84901b86a4ec09",
+    "runtime/tractor_harrow/rdk/map.pgm": "bf619417202b4f5266f1adf4bb17ceeeaa90df4e9b829d6ea13685bfd860959d",
+    "runtime/tractor_harrow/rdk/mission.json": "6425b546bfb11001e864a6531a36a287dc3aeb78211a2c567d4d79f46b0e5225"
+  },
+  "profiles": {
+    "ackermann_apple": {
+      "reference_run_id": "20261117T160700_521fdf7a",
+      "configuration": {
+        "vehicle.urdf": "36eb4ec861ba1b75afa52b64efcfd1c1ada06b6e9b47aef6df219d8f86e4dd3d",
+        "vehicle.sdf": "72c6969e95a0d862a1bbb2191d980c7fda30aef0a7e4aa54fb0955567b3cae17",
+        "rdk/mission.json": "c89ec9e91112ce2d3b75cbbb5014295a70537c60d128b85d9deab6247598ef8f",
+        "rdk/nav2.yaml": "3f28064e7db59a000ddf720ca12d06a4d5de52bd09aac9a163259d8fb3c6ceba",
+        "rdk/map.yaml": "7ebbcd8118e13749536b9763bf6d1b4dbbaa4d0ffb80058a62db37bd5bfee309",
+        "rdk/map.pgm": "82d9495b00e370eaeac85914df101bcd40340551e6f62eff978ee4209616ea81"
+      },
+      "x5_files": {
+        "install/nav2_mppi_controller/lib/libmppi_controller.so": "1bae53fd42b42ecda2dca85557eaf5ce3b248c3f43058e4badec0c90ddef0239",
+        "install/nav2_mppi_controller/lib/libmppi_critics.so": "b83d6b71913bdc1f8386b6abacc2a7f063e319934c54329b0375f817ee16098a",
+        "ros2_ws/src/agribot_hil_apple/agribot_hil_apple/mission.py": "41d7a138479c1123d877f4fcfca96dc28fad64f8b7d51a942e20d8e46efed16d",
+        "install/agribot_hil_apple/lib/python3.10/site-packages/agribot_hil_apple/mission.py": "41d7a138479c1123d877f4fcfca96dc28fad64f8b7d51a942e20d8e46efed16d",
+        "ros2_ws/src/agribot_hil_apple/agribot_hil_apple/async_trace.py": "c351373dbe785021ab258a83c13822afdb663c8446fe88da477fa7cc4ef8e203",
+        "install/agribot_hil_apple/lib/python3.10/site-packages/agribot_hil_apple/async_trace.py": "c351373dbe785021ab258a83c13822afdb663c8446fe88da477fa7cc4ef8e203"
+      }
+    },
+    "tracked_sprayer": {
+      "reference_run_id": "20261117T134959_0498bea9",
+      "configuration": {
+        "vehicle_config.json": "b8a3963a9002f53f13ab73803c1e0f0748991846c1339c90569b8d41809a2666",
+        "provenance.json": "3a584cef719a695908096ba295753fc20bd9f11e0cea82bbb2065c5d62d8b2af",
+        "vehicle.urdf": "9ba8999b7c32b248a90d07b3f98d902d483a42273e08f7f53f75f1c1ca5b589c",
+        "vehicle.sdf": "4f8104f59fba6828e29a0015491009ca80471a0980087d606f1278f6cde9c815",
+        "rdk/mission.json": "2ee4029a980b9e8eeb652ecefc154e1aba3114c35325be136fdba7970612ad29",
+        "rdk/nav2.yaml": "a310838da8cc6abad7ca17f626da1d360fccef3d690574554b4f7c9794d44ab9",
+        "rdk/map.yaml": "7ebbcd8118e13749536b9763bf6d1b4dbbaa4d0ffb80058a62db37bd5bfee309",
+        "rdk/map.pgm": "82d9495b00e370eaeac85914df101bcd40340551e6f62eff978ee4209616ea81"
+      },
+      "x5_files": {
+        "install/nav2_mppi_controller/lib/libmppi_controller.so": "1bae53fd42b42ecda2dca85557eaf5ce3b248c3f43058e4badec0c90ddef0239",
+        "install/nav2_mppi_controller/lib/libmppi_critics.so": "b83d6b71913bdc1f8386b6abacc2a7f063e319934c54329b0375f817ee16098a",
+        "ros2_ws/src/agribot_hil_apple/agribot_hil_apple/tracked_orchard_mission.py": "e78124642d8a5954c2280ef5ce7f535c5680aecdd2affedce828a0446a66f608",
+        "install/agribot_hil_apple/lib/python3.10/site-packages/agribot_hil_apple/tracked_orchard_mission.py": "e78124642d8a5954c2280ef5ce7f535c5680aecdd2affedce828a0446a66f608",
+        "ros2_ws/src/agribot_hil_apple/agribot_hil_apple/async_trace.py": "c351373dbe785021ab258a83c13822afdb663c8446fe88da477fa7cc4ef8e203",
+        "install/agribot_hil_apple/lib/python3.10/site-packages/agribot_hil_apple/async_trace.py": "c351373dbe785021ab258a83c13822afdb663c8446fe88da477fa7cc4ef8e203",
+        "ros2_ws/src/agribot_hil_apple/agribot_hil_apple/isobus_work_client.py": "dbb24d8e8d746878909fff0742803dcee735edad35295edd1abbada2cda924b8",
+        "install/agribot_hil_apple/lib/python3.10/site-packages/agribot_hil_apple/isobus_work_client.py": "dbb24d8e8d746878909fff0742803dcee735edad35295edd1abbada2cda924b8"
+      },
+      "pc_drive_sha256": "536a4609461222230c55bbd65220f43fcd59309eacd77e8ccc514d10d8ef27d0"
+    },
+    "tracked_shredder": {
+      "reference_run_id": "20261117T133333_b21a1f70",
+      "configuration": {
+        "vehicle_config.json": "b8a3963a9002f53f13ab73803c1e0f0748991846c1339c90569b8d41809a2666",
+        "provenance.json": "3a584cef719a695908096ba295753fc20bd9f11e0cea82bbb2065c5d62d8b2af",
+        "vehicle.urdf": "392a55b9aea86d18f166490917c42980bbbe80340ed01ed3b3e100724a6dc8c7",
+        "vehicle.sdf": "49bee28eeb84315a3892745cbf012957f684097815fea69b27ebc64af75d000b",
+        "rdk/mission.json": "1446a93c5aa4724bcd9f1d4965dc3b1f1f6a75e014ed016fa96ea212b3d854bb",
+        "rdk/nav2.yaml": "a310838da8cc6abad7ca17f626da1d360fccef3d690574554b4f7c9794d44ab9",
+        "rdk/map.yaml": "7ebbcd8118e13749536b9763bf6d1b4dbbaa4d0ffb80058a62db37bd5bfee309",
+        "rdk/map.pgm": "82d9495b00e370eaeac85914df101bcd40340551e6f62eff978ee4209616ea81"
+      },
+      "x5_files": {
+        "install/nav2_mppi_controller/lib/libmppi_controller.so": "1bae53fd42b42ecda2dca85557eaf5ce3b248c3f43058e4badec0c90ddef0239",
+        "install/nav2_mppi_controller/lib/libmppi_critics.so": "b83d6b71913bdc1f8386b6abacc2a7f063e319934c54329b0375f817ee16098a",
+        "ros2_ws/src/agribot_hil_apple/agribot_hil_apple/tracked_orchard_mission.py": "e78124642d8a5954c2280ef5ce7f535c5680aecdd2affedce828a0446a66f608",
+        "install/agribot_hil_apple/lib/python3.10/site-packages/agribot_hil_apple/tracked_orchard_mission.py": "e78124642d8a5954c2280ef5ce7f535c5680aecdd2affedce828a0446a66f608",
+        "ros2_ws/src/agribot_hil_apple/agribot_hil_apple/async_trace.py": "c351373dbe785021ab258a83c13822afdb663c8446fe88da477fa7cc4ef8e203",
+        "install/agribot_hil_apple/lib/python3.10/site-packages/agribot_hil_apple/async_trace.py": "c351373dbe785021ab258a83c13822afdb663c8446fe88da477fa7cc4ef8e203",
+        "ros2_ws/src/agribot_hil_apple/agribot_hil_apple/isobus_work_client.py": "dbb24d8e8d746878909fff0742803dcee735edad35295edd1abbada2cda924b8",
+        "install/agribot_hil_apple/lib/python3.10/site-packages/agribot_hil_apple/isobus_work_client.py": "dbb24d8e8d746878909fff0742803dcee735edad35295edd1abbada2cda924b8"
+      },
+      "pc_drive_sha256": "536a4609461222230c55bbd65220f43fcd59309eacd77e8ccc514d10d8ef27d0"
+    },
+    "tractor_powershift": {
+      "reference_run_id": "20261117T144458_3fcd9f2b",
+      "configuration": {
+        "provenance.json": "bd1aeff36ef257cc3502007c37cb6e3e403075c7c25cedb8058532c5c62918c0",
+        "vehicle.urdf": "e6bdc6c11c9bd10a513662a3d01fe74ac82a74e280c55a6bd6dc07d542403b63",
+        "vehicle.sdf": "070093a070378ac63af099aaf403a797189aca556e0c85cca570d93551a61daf",
+        "rdk/mission.json": "6425b546bfb11001e864a6531a36a287dc3aeb78211a2c567d4d79f46b0e5225",
+        "rdk/nav2.yaml": "2cfe2139145489a9c7aab1963cbbbfd0cbe918550a45807c5c84901b86a4ec09",
+        "rdk/map.yaml": "c9b2dab05b8769a2272ea8d0b4113bf218373993d081dd4a6ba3ccb09dbdef67",
+        "rdk/map.pgm": "bf619417202b4f5266f1adf4bb17ceeeaa90df4e9b829d6ea13685bfd860959d"
+      },
+      "x5_files": {
+        "install/nav2_mppi_controller/lib/libmppi_controller.so": "1bae53fd42b42ecda2dca85557eaf5ce3b248c3f43058e4badec0c90ddef0239",
+        "install/nav2_mppi_controller/lib/libmppi_critics.so": "b83d6b71913bdc1f8386b6abacc2a7f063e319934c54329b0375f817ee16098a"
+      }
+    },
+    "tractor_cvt": {
+      "reference_run_id": "20261117T145122_a4564126",
+      "configuration": {
+        "provenance.json": "bd1aeff36ef257cc3502007c37cb6e3e403075c7c25cedb8058532c5c62918c0",
+        "vehicle.urdf": "e6bdc6c11c9bd10a513662a3d01fe74ac82a74e280c55a6bd6dc07d542403b63",
+        "vehicle.sdf": "070093a070378ac63af099aaf403a797189aca556e0c85cca570d93551a61daf",
+        "rdk/mission.json": "6425b546bfb11001e864a6531a36a287dc3aeb78211a2c567d4d79f46b0e5225",
+        "rdk/nav2.yaml": "2cfe2139145489a9c7aab1963cbbbfd0cbe918550a45807c5c84901b86a4ec09",
+        "rdk/map.yaml": "c9b2dab05b8769a2272ea8d0b4113bf218373993d081dd4a6ba3ccb09dbdef67",
+        "rdk/map.pgm": "bf619417202b4f5266f1adf4bb17ceeeaa90df4e9b829d6ea13685bfd860959d"
+      },
+      "x5_files": {
+        "install/nav2_mppi_controller/lib/libmppi_controller.so": "1bae53fd42b42ecda2dca85557eaf5ce3b248c3f43058e4badec0c90ddef0239",
+        "install/nav2_mppi_controller/lib/libmppi_critics.so": "b83d6b71913bdc1f8386b6abacc2a7f063e319934c54329b0375f817ee16098a"
+      }
+    }
+  }
+}

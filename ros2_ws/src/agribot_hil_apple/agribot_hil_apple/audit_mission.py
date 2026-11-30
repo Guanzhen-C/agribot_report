@@ -8,9 +8,26 @@ from pathlib import Path
 from .arm_preflight import JOINTS, STOW
 
 
-def audit(mission, harvest, recording):
+def visual_stem_sequence(model, trace, contact, detach, deposit):
+    rows = [r for r in trace if r.get('fruit') == model]
+    for grip in rows:
+        if (grip['event'] != 'established_grip' or grip.get('stem_broken') is not False or
+                abs(contact['sim_time'] - grip['sim_s']) > .6):
+            continue
+        for brk in rows:
+            if (brk['event'] != 'break' or not brk.get('left') or not brk.get('right') or
+                    not grip['sim_s'] < brk['sim_s'] or abs(detach['sim_time'] - brk['sim_s']) > 2.):
+                continue
+            after = [r for r in rows if r['event'] in ('opened_grip', 'grip_slipped') and r['sim_s'] > brk['sim_s']]
+            if after and after[0]['event'] == 'opened_grip' and after[0]['sim_s'] < deposit['sim_time']:
+                return bool(deposit.get('evidence', {}).get('inside_tray'))
+    return False
+
+
+def audit(mission, harvest, recording, stem_trace=()):
     checks, metrics = {}, {}
     manifest = mission['manifest']
+    visual = manifest.get('manipulation_mode') == 'orbot_rgbd'
     spawn = manifest['spawn'][:2]
     finish = manifest.get('finish', spawn)[:2]
     tolerance = manifest.get('return_position_tolerance_m', float('nan'))
@@ -45,10 +62,11 @@ def audit(mission, harvest, recording):
         metrics['maximum_observed_step_m'] = max(steps, default=0.)
     checks['continuous_observed_motion'] = len(trace) > 100 and (
         metrics['maximum_observed_step_m'] < 1. and all(b[0] > a[0] for a, b in zip(trace, trace[1:])))
+    outbound_phases = {'outbound', 'pickup_reposition'} if visual else {'outbound'}
     outbound_ends = [e['sim_time'] for e in mission.get('events', [])
-                     if e['event'] == 'navigation_completed' and e.get('phase') == 'outbound']
+                     if e['event'] == 'navigation_completed' and e.get('phase') in outbound_phases]
     checks['outbound_completion_time_recorded'] = bool(outbound_ends)
-    outbound_trace = [row for row in trace if outbound_ends and row[0] <= outbound_ends[0]+.25]
+    outbound_trace = [row for row in trace if outbound_ends and row[0] <= outbound_ends[-1]+.25]
     index, via_errors = 0, []
     for via in manifest['outbound_via'][:-1]:
         remaining = [(math.dist(row[1:3], via[:2]), i) for i, row in enumerate(outbound_trace) if i >= index]
@@ -81,17 +99,22 @@ def audit(mission, harvest, recording):
     for model in picked:
         relevant = [(i, e) for i, e in enumerate(events) if e.get('model') == model]
         contacts = [(i, e) for i, e in relevant if e['event'] == 'stem_contacts_confirmed']
-        detach = [i for i, e in relevant if e['event'] == 'stem_detached_from_tree']
-        deposit = [i for i, e in relevant if e['event'] == 'fruit_deposited']
+        detach = [(i, e) for i, e in relevant if e['event'] == 'stem_detached_from_tree']
+        deposit = [(i, e) for i, e in relevant if e['event'] == 'fruit_deposited']
         valid = False
         for i, event in contacts:
+            if visual:
+                valid |= any(i < d < p and visual_stem_sequence(model, stem_trace, event, de, pe)
+                             for d, de in detach for p, pe in deposit)
+                continue
             bilateral = all(any(set(pair) == {
                 model+'::fruit::grasp_stem',
                 f'hil_ackermann::manipulator_finger{finger}::stem_soft_pad_collision'}
                 for pair in event.get('contacts', {}).get(str(finger), [])) for finger in (1, 2))
             error = event.get('tcp_error_m', float('inf'))
             contact_errors.append(error if math.isfinite(error) else None)
-            valid |= bilateral and math.isfinite(error) and error < .0007 and any(i < d < p for d in detach for p in deposit)
+            valid |= bilateral and math.isfinite(error) and error < .0007 and any(
+                i < d < p for d, _ in detach for p, _ in deposit)
         checks['bilateral_stem_pick_and_deposit_'+model] = valid
     metrics['contact_tcp_errors_m'] = contact_errors
     parking = [e['engaged'] for e in events if e['event'] == 'simulation_parking_constraint']
@@ -114,7 +137,8 @@ def audit(mission, harvest, recording):
         '/fastlivo_rtk/odometry', '/wheel/odometry')) and counts.get('ready_true', 0) > 100
     metrics['native_can_final'] = can[-1] if can else None
     return {'status': 'passed' if all(checks.values()) else 'failed', 'checks': checks, 'metrics': metrics,
-            'scope': 'One continuous HIL run; Gazebo object-pose manipulation baseline and kinematic arm actuator, not real-hardware picking acceptance'}
+            'scope': ('Continuous HIL, live RGB-D and independent Gazebo stem trace, not real-arm acceptance'
+                      if visual else 'One continuous HIL run; Gazebo object-pose manipulation baseline and kinematic arm actuator, not real-hardware picking acceptance')}
 
 
 def main():

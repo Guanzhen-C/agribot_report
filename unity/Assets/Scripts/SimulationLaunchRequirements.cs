@@ -15,7 +15,7 @@ namespace Agribot.VehicleConfiguration
 
         public static bool Validate(out string message) => Validate(out message, out _);
 
-        internal static bool Validate(out string message, out bool missingEquipment)
+        internal static bool Validate(out string message, out bool missingEquipment, bool requireFuxiSprayer = false)
         {
             missingEquipment = false;
             string name = FarmEquipmentUi.CurrentCarName();
@@ -35,6 +35,11 @@ namespace Agribot.VehicleConfiguration
                 if (!installed || visual == null || !visual.gameObject.activeInHierarchy)
                     missing.Add(Labels[index]);
             }
+            if (requireFuxiSprayer && (bag == null ||
+                !bag.IsInstalled(bag.GetEquipment(EquipmentSlotType.HilSprayer)) ||
+                AssistantConversation.State.implement != "hil_sprayer" ||
+                !parts.Any(part => part.name == "HilSprayer" && part.gameObject.activeInHierarchy)))
+                missing.Add("风送植保机");
             missingEquipment = missing.Count > 0;
             if (missingEquipment)
             { message = "请先安装" + string.Join("、", missing) + "，再启动仿真。"; return false; }

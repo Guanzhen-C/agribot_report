@@ -634,11 +634,11 @@ public partial class LastPanel : WheelChangePanel
 
     private static bool CanLaunchOrdinary(FarmScenario scene) =>
         (!scene.HasFixedRoute || AssistantConversation.State.car == "Car3") &&
-        !HilImplementLibrary.Supports(AssistantConversation.State.implement);
+        (scene.RequiresFuxiSprayer || !HilImplementLibrary.Supports(AssistantConversation.State.implement));
 
-    private bool ValidateLaunchEquipment()
+    private bool ValidateLaunchEquipment(bool requireFuxiSprayer = false)
     {
-        if (SimulationLaunchRequirements.Validate(out string message, out bool missingEquipment)) return true;
+        if (SimulationLaunchRequirements.Validate(out string message, out bool missingEquipment, requireFuxiSprayer)) return true;
         if (missingEquipment) Notify(message);
         return false;
     }
@@ -798,7 +798,7 @@ public partial class LastPanel : WheelChangePanel
     {
         var scene = FarmScenarioCatalog.Selected;
         if (!CanLaunchSetup(scene, HilSimulationLauncher.ReadStatus()) || !CanLaunchOrdinary(scene) ||
-            !ValidateLaunchEquipment()) return;
+            !ValidateLaunchEquipment(scene.RequiresFuxiSprayer)) return;
         if (algorithmDialog != null) CloseSetup();
         StartCoroutine(ExportRosConfiguration(selectedAlgorithm.Id));
     }
@@ -819,7 +819,8 @@ public partial class LastPanel : WheelChangePanel
                 throw new InvalidOperationException("请先停止HIL仿真，再启动普通仿真。");
             if (selectedAlgorithm == null || selectedAlgorithm.Id != algorithmId)
                 throw new InvalidOperationException("请先选择完整的算法方案。");
-            if (!SimulationLaunchRequirements.Validate(out string readinessError))
+            if (!SimulationLaunchRequirements.Validate(out string readinessError, out _,
+                FarmScenarioCatalog.Selected?.RequiresFuxiSprayer == true))
                 throw new InvalidOperationException(readinessError);
             if (externalVehicle == null && externalExport == null && !ValidateInstalledEquipment(out string installationError))
                 throw new InvalidOperationException(installationError);

@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(apple_research_traction_witness LANGUAGES CXX)
+
+find_package(gazebo REQUIRED)
+add_library(apple_research_traction_witness SHARED traction_witness.cpp)
+target_compile_features(apple_research_traction_witness PRIVATE cxx_std_17)
+target_include_directories(apple_research_traction_witness PRIVATE ${GAZEBO_INCLUDE_DIRS})
+target_link_libraries(apple_research_traction_witness ${GAZEBO_LIBRARIES})

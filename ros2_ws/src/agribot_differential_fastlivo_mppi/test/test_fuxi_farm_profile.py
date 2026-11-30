@@ -105,6 +105,57 @@ def test_changed_installed_model_is_rejected(prepared):
         profile.prepare_run(manifest, config, workspace, runs)
 
 
+def test_sprayer_keeps_route_but_prepares_its_own_current_vehicle(prepared, monkeypatch):
+    manifest, config, workspace, runs = prepared
+    monkeypatch.syspath_prepend(str(PACKAGE))
+    from agribot_differential_fastlivo_mppi import fuxi_sprayer
+
+    export = vehicle()
+    export["sensors"][0]["pose"]["xyz"][0] = .31
+    profile.write_json(config, export)
+    calls = []
+    monkeypatch.setattr(fuxi_sprayer, "prepare_current_vehicle", lambda *args: calls.append(args))
+    alternate = "stvl_off_navsat_smac_hybrid_mppi"
+    run = profile.prepare_run(manifest, config, workspace, runs, alternate, sprayer=True)
+    assert calls == [(config, workspace, run)]
+    assert (run / "saved_route.json").read_bytes() == (manifest.parent / "template/saved_route.json").read_bytes()
+    assert profile.read_json(run / "software_launch.json")["sprayer"] is True
+    assert profile.read_json(run / "software_launch.json")["algorithm_id"] == alternate
+    assert (run / "waypoints.yaml").read_text().count("- x:") == 104
+    assert profile.read_json(config) == export
+
+
+def test_scanned_visual_uses_factory_without_changing_the_original_collisions(tmp_path, monkeypatch):
+    import xml.etree.ElementTree as ET
+    monkeypatch.syspath_prepend(str(PACKAGE))
+    from agribot_differential_fastlivo_mppi.fuxi_sprayer import prepare_scanned_visual
+
+    assets = tmp_path / "gaussian"
+    assets.mkdir()
+    (assets / "shaders").mkdir()
+    (assets / "gaussians.bin").touch()
+    (assets / "scene_config.json").write_text("{}")
+    source = tmp_path / "world.sdf"
+    source.write_text('''<sdf version="1.6"><world name="scan">
+      <model name="k2_automation_sensor_scene"><static>true</static><pose>1 2 3 0 0 0.1</pose>
+        <link name="scanned_environment"><pose>0 0 1 0 0 0</pose><collision name="original"/>
+          <visual name="original_full_gaussians"><plugin name="k2_original_gaussians" filename="original.so">
+            <directory>gaussian</directory></plugin></visual>
+        </link></model></world></sdf>''')
+    original = source.read_bytes()
+    profile.write_json(tmp_path / "scene.json", {"world": source.name, "map": "map.yaml"})
+    prepare_scanned_visual(tmp_path)
+    scene = profile.read_json(tmp_path / "scene.json")
+    physics = ET.parse(tmp_path / scene["world"])
+    visual = ET.parse(tmp_path / scene["scanned_visual_model"])
+    assert physics.find(".//collision").get("name") == "original"
+    assert physics.find(".//visual") is None and visual.find(".//collision") is None
+    assert visual.findtext("./model/pose") == "1 2 3 0 0 0.1"
+    assert visual.findtext("./model/link/pose") == "0 0 1 0 0 0"
+    assert (tmp_path / "gaussian_render/gaussians.bin").resolve() == assets / "gaussians.bin"
+    assert scene["map"] == "map.yaml" and source.read_bytes() == original
+
+
 def test_standalone_runtime_is_exact_production_snapshot():
     source = PACKAGE.parent / "agribot_mobile_app/agribot_mobile_app"
     vendored = PACKAGE / "agribot_differential_fastlivo_mppi/saved_route_runtime"

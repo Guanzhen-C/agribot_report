@@ -28,6 +28,9 @@ def main():
     for name in ('flash.log','firmware.json','stages.jsonl','operations.log','real_runtime_checks.jsonl',
                  'mission-result.json','pc-can.jsonl','pc-runtime.log','error.log'):
         if (pc/name).is_file(): shutil.copy2(pc/name,local/name)
+    stem_trace = pc/'visual_orchard/stem_trace.jsonl'
+    if stem_trace.is_file():
+        shutil.copy2(stem_trace, local/'orbot-stem-trace.jsonl')
     ssh=['ssh','-i',config['identity'],'-o','IdentitiesOnly=yes','-o',
          'UserKnownHostsFile='+config['known_hosts'],'-o','StrictHostKeyChecking=yes']
     remote=config['host']+':'+config['remote_root']+'/runs/'+args.run+'/'

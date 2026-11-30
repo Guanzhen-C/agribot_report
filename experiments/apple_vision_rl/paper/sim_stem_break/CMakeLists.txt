@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.16)
+project(apple_research_stem_break LANGUAGES CXX)
+
+find_package(gazebo REQUIRED)
+add_library(apple_research_stem_break SHARED stem_break.cpp)
+add_library(apple_research_stem_bench SHARED stem_bench.cpp)
+foreach(target apple_research_stem_break apple_research_stem_bench)
+  target_compile_features(${target} PRIVATE cxx_std_17)
+  target_compile_options(${target} PRIVATE -Wall -Wextra)
+  target_include_directories(${target} SYSTEM PRIVATE ${GAZEBO_INCLUDE_DIRS})
+  target_link_directories(${target} PRIVATE ${GAZEBO_LIBRARY_DIRS})
+  target_link_libraries(${target} PRIVATE ${GAZEBO_LIBRARIES})
+endforeach()

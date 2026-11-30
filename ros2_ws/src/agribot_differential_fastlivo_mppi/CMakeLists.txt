@@ -62,10 +62,24 @@ target_link_libraries(agribot_differential_gazebo_scene_sync
   ${gazebo_dev_LIBRARIES}
 )
 
+set(SPRAY_RENDER_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/../agribot_hil_apple/plugins")
+add_library(agribot_fuxi_field_spray SHARED src/fuxi_field_spray.cpp)
+add_library(agribot_fuxi_spray_visual SHARED "${SPRAY_RENDER_SOURCE}/work_spray_visual.cpp")
+add_library(agribot_fuxi_spray_obstacles SHARED "${SPRAY_RENDER_SOURCE}/work_spray_obstacles.cpp")
+foreach(spray_target IN ITEMS agribot_fuxi_field_spray agribot_fuxi_spray_visual agribot_fuxi_spray_obstacles)
+  target_compile_features(${spray_target} PRIVATE cxx_std_17)
+  target_include_directories(${spray_target} PRIVATE "${_system_protobuf_include_shim}" ${gazebo_dev_INCLUDE_DIRS})
+  ament_target_dependencies(${spray_target} gazebo_dev)
+  target_link_libraries(${spray_target} ${gazebo_dev_LIBRARIES})
+endforeach()
+
 install(TARGETS
   agribot_differential_gazebo_render_workaround
   agribot_differential_gazebo_scene_sync
   agribot_scanned_track_drive
+  agribot_fuxi_field_spray
+  agribot_fuxi_spray_visual
+  agribot_fuxi_spray_obstacles
   LIBRARY DESTINATION lib
 )
 

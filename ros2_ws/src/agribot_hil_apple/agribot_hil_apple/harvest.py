@@ -211,8 +211,8 @@ class Harvester(Node):
                          ApplyPlanningScene.Request(scene=scene)).success:
             raise RuntimeError('MoveIt planning scene rejected')
 
-    def environment(self, observation):
-        data = json.loads((self.scenario/'arm_environment.json').read_text())
+    def environment(self, observation, *, geometry=None):
+        data = json.loads((geometry or self.scenario/'arm_environment.json').read_text())
         vertices = world_to_base(data['vertices_in_world'], observation['base_in_world'])
         mesh = Mesh(vertices=[Point(x=float(x), y=float(y), z=float(z)) for x, y, z in vertices],
                     triangles=[MeshTriangle(vertex_indices=t) for t in data['triangles']])
@@ -282,19 +282,19 @@ class Harvester(Node):
         return self.state([values[n] if n in JOINTS else start.joint_state.position[start.joint_state.name.index(n)]
                            for n in JOINTS+FINGERS])
 
-    def plan(self, start, goal):
+    def plan(self, start, goal, *, planning_time=5., planning_attempts=3, retries=3):
         request = GetMotionPlan.Request()
         motion = request.motion_plan_request
         motion.group_name, motion.pipeline_id, motion.planner_id = 'arm', 'ompl', 'RRTConnectkConfigDefault'
         motion.start_state = start
-        motion.allowed_planning_time, motion.num_planning_attempts = 5., 3
+        motion.allowed_planning_time, motion.num_planning_attempts = planning_time, planning_attempts
         motion.max_velocity_scaling_factor = motion.max_acceleration_scaling_factor = .8
         constraint = Constraints(joint_constraints=[JointConstraint(joint_name=n, position=float(v),
             tolerance_above=.002, tolerance_below=.002, weight=1.)
             for n, v in zip(goal.joint_state.name, goal.joint_state.position) if n in JOINTS])
         motion.goal_constraints = [constraint]
         started = time.monotonic()
-        for attempt in range(3):
+        for attempt in range(retries):
             result = self.call('/plan_kinematic_path', GetMotionPlan, request).motion_plan_response
             if result.error_code.val == 1 and result.trajectory.joint_trajectory.points:
                 trajectory = result.trajectory.joint_trajectory
@@ -565,6 +565,10 @@ class Harvester(Node):
         raise RuntimeError('No complete collision-checked retreat with the held fruit')
 
     def deposit(self, model):
+        self.move_to_tray(model)
+        self.release_into_tray(model)
+
+    def move_to_tray(self, model):
         observed = next(f for f in self.wait_observation()['fruits'] if f['model'] == model)
         socket = world_to_base(observed['socket_in_world'], self.observation['base_in_world'])
         fr = Rotation.from_quat(self.observation['base_in_world'][3:]).inv()*Rotation.from_quat(observed['orientation_in_world'])
@@ -578,6 +582,8 @@ class Harvester(Node):
         target = np.array(slot)-down.apply(offset)
         state = self.ik(target, down.as_quat(), self.state())
         self.execute(self.plan(self.state(), state))
+
+    def release_into_tray(self, model):
         self.fingers(.0089)
         result = self.call('/DETACHLINK', DetachLink, DetachLink.Request(
             model1_name='hil_ackermann', link1_name='manipulator_gripper_shell', model2_name=model, link2_name='fruit'))

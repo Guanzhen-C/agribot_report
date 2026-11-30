@@ -81,5 +81,6 @@ AI 助手可通过 `python3 tools/configure_llm.py` 配置个人 API Key，不�
 | 配车、选场景、运行一次仿真 | [完整用户手册](docs/13_user_manual.md) · [车型、机具与算法目录](docs/14_catalog_reference.md) · [仿真操作](docs/05_simulation.md) |
 | 阅读代码或编写设计说明 | [大模型阅读指南](docs/00_reading_guide.md) · [详细功能说明](docs/12_detailed_functions.md) · [架构与数据流](docs/02_architecture.md) · [代码导航](docs/11_code_map.md) |
 | 核对测试和交付范围 | [独立复现说明](docs/15_reproducibility.md) · [独立安装验证](verification/release_install_20261117.json) · [需规 V1.6 配套文档](docs/16_srs_v16_documents.md) · [HIL 集成](docs/18_hil_integration.md) |
+| 运行 DeepSeek 果园采摘 | [采摘算法与运行入口](experiments/apple_grasp/README.md) · [HIL 平台与采摘方法论文](docs/papers/agribot_hil_deepseek_harvest.docx) · [论文改写资料](docs/papers/agribot_paper_rewrite_context.md) |
 
 [`unity/`](unity/) 是桌面工程，[`ros2_ws/src/`](ros2_ws/src/) 是配套仿真和算法包，[`scripts/`](scripts/) 提供构建与运行入口。[交付清单](manifests/delivery_scope.json)定义源码范围；第三方代码及模型沿用各自许可证，见[资源与许可证](docs/09_resources_and_licenses.md)。

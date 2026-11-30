@@ -509,6 +509,8 @@ namespace Agribot.VehicleConfiguration
                     File.ReadAllText(Path.Combine(exportDirectory, "vehicle_config.json")));
                 if (vehicle.vehicleId != scene.fixedVehicleId)
                     throw new InvalidOperationException("伏羲农场固定104点仿真请选择Car3差速履带车。");
+                if (scene.RequiresFuxiSprayer && AssistantConversation.State.implement != "hil_sprayer")
+                    throw new InvalidOperationException("请先安装风送植保机，再启动伏羲农场仿真。");
             }
             string arguments =
                 QuoteProcessArgument(scriptPath) +
@@ -525,6 +527,8 @@ namespace Agribot.VehicleConfiguration
                 arguments += " --scene-manifest " + QuoteProcessArgument(FarmScenarioCatalog.Selected.sceneManifest);
             if (useFixedRoute)
                 arguments += " --simulation-profile " + QuoteProcessArgument(scene.simulationProfile);
+            if (scene.RequiresFuxiSprayer)
+                arguments += " --fuxi-sprayer";
             lock (LaunchFenceLock)
             {
                 if (!File.Exists(LaunchFencePath)) File.WriteAllText(LaunchFencePath, launchFenceToken);

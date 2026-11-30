@@ -11,9 +11,9 @@
     "wheelGridM": 0.01,
     "body": {
       "inputVertices": 569130,
-      "outputVertices": 67451,
+      "outputVertices": 67450,
       "inputFaces": 538183,
-      "outputFaces": 86937
+      "outputFaces": 86945
     },
     "wheels": {
       "front_left": {
@@ -51,7 +51,7 @@
     {
       "path": "config/fastlivo_extrinsics.yaml",
       "sizeBytes": 865,
-      "sha256": "51ab6cd4f22c6de0a0a3376bd158bcffc007db2f118b187423da85a09b150f30"
+      "sha256": "88409b6ad7f42edc0aced1c66cda2219ac35b3e7afa3cb883a13330e15207563"
     },
     {
       "path": "config/nav2_geometry.yaml",
@@ -61,7 +61,7 @@
     {
       "path": "config/physical/agribot_c16_astra.yaml",
       "sizeBytes": 3027,
-      "sha256": "1d6539f2d5fa77a4b13108e6ca57bdb0367cecfe043448b3971df811d8d7de73"
+      "sha256": "0f56949e511ace5faefb7c69172527a770fc1101b06d1186df33b425bd2e57bb"
     },
     {
       "path": "config/physical/chassis_can.yaml",
@@ -80,18 +80,18 @@
     },
     {
       "path": "config/physical/fastlio_bridge.yaml",
-      "sizeBytes": 592,
-      "sha256": "d4111511567a7ef90605e5a885d9a9c36f209ab4e01fb88a0cfd273a0a47cfcf"
+      "sizeBytes": 593,
+      "sha256": "b13e27c9b3ea0cd5b7d746712fea6b8de441779d86330b1fe8b37988bb5bf242"
     },
     {
       "path": "config/physical/fastlivo_bridge.yaml",
-      "sizeBytes": 609,
-      "sha256": "e0de9904a8932e7be28d07f3086b17b3e4a70f598da5bdadaa7fe4495f675f9f"
+      "sizeBytes": 610,
+      "sha256": "1d38aba94b84a4105fe8a4521295565383585d3985b9db2de546491f7cfe41d7"
     },
     {
       "path": "config/physical/fastlivo_rtk_fusion.yaml",
       "sizeBytes": 2274,
-      "sha256": "ad52fd5da66991df33cd6786a85401798a3a14711077d116c7262ce990ecdbe3"
+      "sha256": "fafa2a2b0a1bb43ef7ec99d004a959ee3cb1cea432a80b8f4fc8f16501c21acb"
     },
     {
       "path": "config/physical/joint_state_publisher.yaml",
@@ -100,8 +100,8 @@
     },
     {
       "path": "config/physical/kf_gins_n300pro.yaml",
-      "sizeBytes": 2556,
-      "sha256": "f65f709cea639ab866c43d6494ffc640854b996e4a646dee4430493126ec1ba6"
+      "sizeBytes": 2557,
+      "sha256": "42ca9f43a627e30b8d8d5219a01c8235d5852555cbeadfe48a6051f6de252977"
     },
     {
       "path": "config/physical/nav2_params_ackermann_fastlio_local.yaml",
@@ -125,23 +125,23 @@
     },
     {
       "path": "config/physical/pcd_initial_localization.yaml",
-      "sizeBytes": 1742,
-      "sha256": "74e0ca24cff65d64ab1f491aaf434bde5aa504631280c37740a6f8bc703d7f22"
+      "sizeBytes": 1743,
+      "sha256": "272f733ccfdc27d3c0f5261bb428cf6ef032b94f6547a50d76e7d798090a58c8"
     },
     {
       "path": "config/physical/rtk_map_initializer.yaml",
       "sizeBytes": 1308,
-      "sha256": "b37e781873e1348344083782d7968dc41eaf3306672ff9afb37e1318a28ed356"
+      "sha256": "d98d3ee1b759ea98326c28bea27f4ffb1c9d84c5024b39e598d3ad83531e0274"
     },
     {
       "path": "config/physical/sensor_mounts.yaml",
-      "sizeBytes": 1397,
-      "sha256": "0c7de28a66597e2a04dcef5133ce7ecd6e0ae592d29b8cd1e37d508c0b9a3d02"
+      "sizeBytes": 1398,
+      "sha256": "64a20cc556153b0c376cb4a385db1c8c7ec1b185a27e8b3845a9009b1c492e5a"
     },
     {
       "path": "config/sensor_mounts.yaml",
-      "sizeBytes": 1397,
-      "sha256": "0c7de28a66597e2a04dcef5133ce7ecd6e0ae592d29b8cd1e37d508c0b9a3d02"
+      "sizeBytes": 1398,
+      "sha256": "64a20cc556153b0c376cb4a385db1c8c7ec1b185a27e8b3845a9009b1c492e5a"
     },
     {
       "path": "config/simulation/nav2_params_ackermann.yaml",
@@ -161,7 +161,7 @@
     {
       "path": "models/ackermann_current.sdf",
       "sizeBytes": 30534,
-      "sha256": "cff643351c084d2433621bbeb50b5e62863a5f8ba01a8e1b35aec46aca6b4088"
+      "sha256": "218a91f74af053f929b8368888d200ebdc631252eb4efd49c2fe25a91a019744"
     },
     {
       "path": "models/front_left_wheel_visual.obj",
@@ -175,13 +175,13 @@
     },
     {
       "path": "models/rear_left_wheel_visual.obj",
-      "sizeBytes": 1142685,
-      "sha256": "b1bfd22cafa143459eaada4ce528ea0ff56c052512382ba6a6efebd3402b42d8"
+      "sizeBytes": 1147392,
+      "sha256": "8b9b29950aea23412da43a5fb48528225b18001d7c53efb1e38154478ae31eea"
     },
     {
       "path": "models/rear_right_wheel_visual.obj",
-      "sizeBytes": 1148449,
-      "sha256": "b743bf28bf2f248f08b7250db2b551a4af4afaffebe31de385e33bbe70498b8b"
+      "sizeBytes": 1143642,
+      "sha256": "f2ceef447f544beab4370395e17ae4661863367d9f2ff1453ad2b38f20abe8ac"
     },
     {
       "path": "models/sensor_imu_visual.mtl",
@@ -190,8 +190,8 @@
     },
     {
       "path": "models/sensor_imu_visual.obj",
-      "sizeBytes": 2559,
-      "sha256": "ac78e4e0f203e5ccacb5b69533bd274a4d567ce0c18397f844dd208e6c663104"
+      "sizeBytes": 2550,
+      "sha256": "1a50655ae2b4238c2e5954e08a8ba4001b81c2cf02ba11521af6115b7fcb41e4"
     },
     {
       "path": "models/sensor_lidar_visual.mtl",
@@ -200,8 +200,8 @@
     },
     {
       "path": "models/sensor_lidar_visual.obj",
-      "sizeBytes": 6363438,
-      "sha256": "587062d00cb9bd4565b246b4ee8c8200edf102069d5f19e2f484b418ca7fb4b5"
+      "sizeBytes": 6362338,
+      "sha256": "745f0717048af1ba0bb83c2c69a112335560d6c396db1d8dbe65e70faf053191"
     },
     {
       "path": "models/sensor_right_camera_visual.mtl",
@@ -210,18 +210,18 @@
     },
     {
       "path": "models/sensor_right_camera_visual.obj",
-      "sizeBytes": 17461455,
-      "sha256": "33f59f0d3c727e16b45a87a493e640763cdea43c0460cb0f43cf33a5ed8f0920"
+      "sizeBytes": 17464032,
+      "sha256": "c0805b09855a1caa0eca2a08d93d27c5f11874453d2f9337e5b2ea9c837454d2"
     },
     {
       "path": "models/sensor_rtk_master_visual.mtl",
-      "sizeBytes": 1927,
-      "sha256": "35727f4594408802c349f910cb7b0883793d53a651ad2cb345db325b3928bbd9"
+      "sizeBytes": 624,
+      "sha256": "4f717f62acc997e4bbada681e8e7f4882a67b7fe4f8024b39aed7ecf10cac4a9"
     },
     {
       "path": "models/sensor_rtk_master_visual.obj",
-      "sizeBytes": 633282,
-      "sha256": "76c861302646eedce69096de65e4be698c65905923f7bcbe060c15fb19edb039"
+      "sizeBytes": 1532260,
+      "sha256": "e64740bbb5beab01a250ac6b752316de7593bca38ba9b7084aa2d3dbce613632"
     },
     {
       "path": "models/vehicle_visual.mtl",
@@ -230,18 +230,18 @@
     },
     {
       "path": "models/vehicle_visual.obj",
-      "sizeBytes": 9818875,
-      "sha256": "fd1f4dd85732fbb3dd40bf1cd3c6f66be4eb3bdc594bb981eee192b1fb12c4df"
+      "sizeBytes": 9819049,
+      "sha256": "e6c29c431b232d5fd80fa8a116760c25936a2c18a2a11f12d33913c3695952d2"
     },
     {
       "path": "urdf/ackermann_current.urdf.xacro",
-      "sizeBytes": 13237,
-      "sha256": "1471cdd4d8a706e802ee1b9fe18ef3f1807367d79c9aba62dac36223e78bf9dd"
+      "sizeBytes": 13240,
+      "sha256": "44590d46fcefd1f9c4551d1e5a63cbe1414a7a05be78e66fbed67b911fcfd236"
     },
     {
       "path": "vehicle_config.json",
-      "sizeBytes": 9015,
-      "sha256": "24e99545cf640e7045c8942e9d1ab41addac5e98c73cd53175e30c09a5bdc5f1"
+      "sizeBytes": 9019,
+      "sha256": "55ba308907a5f98ecea57918c1df9aebce6940190d3488d7c65e8d1656b8bce0"
     }
   ]
 }

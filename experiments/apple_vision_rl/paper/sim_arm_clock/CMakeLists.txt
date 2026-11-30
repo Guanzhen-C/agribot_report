@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.16)
+project(apple_research_arm_clock LANGUAGES CXX)
+
+find_package(ament_cmake REQUIRED)
+find_package(gazebo REQUIRED)
+find_package(gazebo_ros REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(rosgraph_msgs REQUIRED)
+
+add_library(apple_research_arm_clock SHARED arm_clock.cpp)
+target_compile_features(apple_research_arm_clock PRIVATE cxx_std_17)
+target_compile_options(apple_research_arm_clock PRIVATE -Wall -Wextra)
+target_include_directories(apple_research_arm_clock SYSTEM PRIVATE ${GAZEBO_INCLUDE_DIRS})
+target_link_directories(apple_research_arm_clock PRIVATE ${GAZEBO_LIBRARY_DIRS})
+target_link_libraries(apple_research_arm_clock ${GAZEBO_LIBRARIES})
+ament_target_dependencies(apple_research_arm_clock gazebo_ros rclcpp rosgraph_msgs)

@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.16)
+project(apple_research_gripper_observer LANGUAGES CXX)
+
+find_package(gazebo REQUIRED)
+add_library(apple_research_gripper_observer SHARED gripper_observer.cpp)
+target_compile_features(apple_research_gripper_observer PRIVATE cxx_std_17)
+target_compile_options(apple_research_gripper_observer PRIVATE -Wall -Wextra)
+target_include_directories(apple_research_gripper_observer SYSTEM PRIVATE ${GAZEBO_INCLUDE_DIRS})
+target_link_directories(apple_research_gripper_observer PRIVATE ${GAZEBO_LIBRARY_DIRS})
+target_link_libraries(apple_research_gripper_observer PRIVATE ${GAZEBO_LIBRARIES})

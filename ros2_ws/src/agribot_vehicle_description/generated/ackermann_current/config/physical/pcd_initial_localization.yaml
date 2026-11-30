@@ -17,7 +17,7 @@ pcd_initial_localizer:
     automatic_global_localization: false
     base_to_body_xyz:
     - 0.47999995946884155
-    - 3.545285665040865e-08
+    - 3.5452863755836006e-08
     - 0.2329998016357422
     base_to_body_rpy:
     - -0.0076484885066747665

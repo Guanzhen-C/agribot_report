@@ -34,3 +34,8 @@ signature. Screenshots must be supplied by the actual test operator.
 
 Offline tests: tools/tests/test_hil_gui_recording.py and Unity HilRecordingUiTests.
 They use temporary directories and stub processes only; not physical retests.
+
+For an independent fresh-round retest, use `python3 -m tools.hil_recording.retest`
+and the procedure in docs/deliverables/20261118_hil_delivery/从头复测.txt.
+It never starts HIL. It preflights the reviewed bench, tracks only newly recorded
+run IDs, and audits the five runs without relying on GUI calendar-day batches.

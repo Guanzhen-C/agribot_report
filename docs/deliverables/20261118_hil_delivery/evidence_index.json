@@ -1,0 +1,1290 @@
+{
+  "requirements_sha256": "4319d02d4913ccdeda4b304608148bf50e7263be946eaa5502319f9fa27cb432",
+  "summary_sha256": "0fcafb4abc6482efbb2db7b8ce6eb2dc7df773bb4c92a8f180210292c129234c",
+  "cases": [
+    {
+      "id": "VCU-a",
+      "case": "YL-FU-001",
+      "tc": "TC-HIL-VCU-001-a",
+      "clause": "3.1.1",
+      "report_ref": "4.1.1",
+      "criterion": "A至E的固件标识、SHA-256和CAN速率应与所选工况一致。",
+      "source_criterion": "五工况实际烧录的固件标识、SHA-256及CAN速率与所选工况一致；不以仅有文件或发送成功判定。",
+      "profiles": [
+        "ackermann_apple",
+        "tracked_sprayer",
+        "tracked_shredder",
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "firmware",
+      "evidence": "hardware-evidence/pc/firmware.json",
+      "result": "A：1 Mbit/s；B至E：250 kbit/s。固件标识及SHA-256均一致。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "点击“启动HIL仿真”后，观察固件准备、烧录和校验进度；不要人工选择ELF或在终端运行烧录命令。",
+        "Gazebo打开后，核对模型是否与本工况一致：A机械臂小车，B植保履带车，C碎枝履带车，D/E拖拉机圆盘耙。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-001”，核对“VCU-a”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.1.1。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "ackermann_apple": "固件标识=ackermann_apple；CAN速率=1000000 bit/s；SHA-256=ab4f61ee8ff35657ced66ea75567d33804d53fb453890ac7d24a78852bc00191；三项均与所选工况固件清单一致。",
+        "tracked_sprayer": "固件标识=tracked_isobus；CAN速率=250000 bit/s；SHA-256=932444008e70e4b4f306e0d37cd8d65c798814da2a06e5456e2d4d2177402c4c；三项均与所选工况固件清单一致。",
+        "tracked_shredder": "固件标识=tracked_isobus；CAN速率=250000 bit/s；SHA-256=932444008e70e4b4f306e0d37cd8d65c798814da2a06e5456e2d4d2177402c4c；三项均与所选工况固件清单一致。",
+        "tractor_powershift": "固件标识=tractor_powertrain；CAN速率=250000 bit/s；SHA-256=3337810f52bd2711e1dc0dcbd8d351ac2b626eaba339c98878d8c0f528865113；三项均与所选工况固件清单一致。",
+        "tractor_cvt": "固件标识=tractor_powertrain；CAN速率=250000 bit/s；SHA-256=3337810f52bd2711e1dc0dcbd8d351ac2b626eaba339c98878d8c0f528865113；三项均与所选工况固件清单一致。"
+      }
+    },
+    {
+      "id": "VCU-b",
+      "case": "YL-FU-002",
+      "tc": "TC-HIL-VCU-001-b",
+      "clause": "3.1.2",
+      "report_ref": "4.1.2",
+      "criterion": "每次启动的烧录日志应包含Programming Finished和Verified OK，并归属该次运行编号。",
+      "source_criterion": "各工况本次flash.log均包含Programming Finished和Verified OK，且记录位于本次运行编号目录。",
+      "profiles": [
+        "ackermann_apple",
+        "tracked_sprayer",
+        "tracked_shredder",
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "flash",
+      "evidence": "hardware-evidence/pc/flash.log",
+      "result": "A至E均完成编程及校验，日志绑定对应运行编号。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "点击“启动HIL仿真”后保持烧录器连接，观察进度界面从准备进入编程、校验。",
+        "等待出现6750固件烧录与校验完成，再观察定位及硬件反馈就绪阶段；不要以Gazebo窗口出现代替烧录成功。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-002”，核对“VCU-b”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.1.2。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "ackermann_apple": "本次flash.log同时包含“Programming Finished”和“Verified OK”；文件所属运行编号与本工况请求一致。",
+        "tracked_sprayer": "本次flash.log同时包含“Programming Finished”和“Verified OK”；文件所属运行编号与本工况请求一致。",
+        "tracked_shredder": "本次flash.log同时包含“Programming Finished”和“Verified OK”；文件所属运行编号与本工况请求一致。",
+        "tractor_powershift": "本次flash.log同时包含“Programming Finished”和“Verified OK”；文件所属运行编号与本工况请求一致。",
+        "tractor_cvt": "本次flash.log同时包含“Programming Finished”和“Verified OK”；文件所属运行编号与本工况请求一致。"
+      }
+    },
+    {
+      "id": "VCU-c",
+      "case": "YL-FU-003",
+      "tc": "TC-HIL-VCU-001-c",
+      "clause": "3.1.3",
+      "report_ref": "4.1.3",
+      "criterion": "启动阶段应按waiting_ready、starting_mission、running、completed顺序记录。",
+      "source_criterion": "实际阶段记录依次包含waiting_ready、starting_mission、running、completed；未就绪时不提交正常任务。只验收正常启动顺序，不验收故障拒绝分支。",
+      "profiles": [
+        "ackermann_apple",
+        "tracked_sprayer",
+        "tracked_shredder",
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "sequence",
+      "evidence": "hardware-evidence/pc/stages.jsonl",
+      "result": "A至E阶段顺序均为就绪、任务提交、运行、完成。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "点击“启动HIL仿真”后观察配置页状态行，依次等待“正在等待定位和硬件反馈就绪”“正在授权并提交默认任务”“HIL任务正在运行”。",
+        "保持任务运行直至“HIL任务已完成”。状态更新较快时，以自动记录保存的完整阶段顺序复核。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-003”，核对“VCU-c”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.1.3。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "ackermann_apple": "记录先后为waiting_ready→starting_mission→running→completed；四个阶段全部存在，顺序正确。",
+        "tracked_sprayer": "记录先后为waiting_ready→starting_mission→running→completed；四个阶段全部存在，顺序正确。",
+        "tracked_shredder": "记录先后为waiting_ready→starting_mission→running→completed；四个阶段全部存在，顺序正确。",
+        "tractor_powershift": "记录先后为waiting_ready→starting_mission→running→completed；四个阶段全部存在，顺序正确。",
+        "tractor_cvt": "记录先后为waiting_ready→starting_mission→running→completed；四个阶段全部存在，顺序正确。"
+      }
+    },
+    {
+      "id": "VCU-d",
+      "case": "YL-FU-004",
+      "tc": "TC-HIL-VCU-001-d",
+      "clause": "3.1.4",
+      "report_ref": "4.1.4",
+      "criterion": "独立记录应至少包含3组CAN状态及双向收发计数；fault、errors和transport_recoveries均无异常。D、E的动力报文核对结果应通过。",
+      "source_criterion": "独立PC记录存在至少3组实际CAN状态，正常记录无fault、errors或transport_recoveries；拖拉机另须物理动力报文审计通过。不是零丢包或故障注入验收。",
+      "profiles": [
+        "ackermann_apple",
+        "tracked_sprayer",
+        "tracked_shredder",
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "can",
+      "evidence": "independent/independent*.json",
+      "result": "A：1285组；B：928组；C：859组；D：294组；E：282组。错误与恢复计数均为0。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "在Gazebo观察车辆从初始位置出发、转弯并继续行驶，确认运动不是只停留在配置页模型展示。",
+        "等待完整任务结束；软件中没有要求测试人员手发CAN报文的按钮，本项收发和错误检查由自动记录完成。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-004”，核对“VCU-d”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.1.4。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "ackermann_apple": "CAN状态1285组；rx_commands最大值=25720；tx_feedback最大值=68697；fault为空，errors最大值=0，transport_recoveries最大值=0；X5日志Input/output error计数=0。",
+        "tracked_sprayer": "CAN状态928组；rx最大值=13965；tx最大值=31539；fault为空，errors最大值=0，transport_recoveries最大值=0；X5日志Input/output error计数=0。",
+        "tracked_shredder": "CAN状态859组；rx最大值=12907；tx最大值=27518；fault为空，errors最大值=0，transport_recoveries最大值=0；X5日志Input/output error计数=0。",
+        "tractor_powershift": "CAN状态294组；四类反馈均有接收且载荷全部匹配（见§4.1.7）；fault为空，errors最大值=0，transport_recoveries最大值=0；X5日志Input/output error计数=0。",
+        "tractor_cvt": "CAN状态282组；四类反馈均有接收且载荷全部匹配（见§4.1.7）；fault为空，errors最大值=0，transport_recoveries最大值=0；X5日志Input/output error计数=0。"
+      }
+    },
+    {
+      "id": "VCU-e",
+      "case": "YL-FU-005",
+      "tc": "TC-HIL-VCU-001-e",
+      "clause": "3.1.5",
+      "report_ref": "4.1.5",
+      "criterion": "D应完成默认任务；动力报文核对应通过，运行模式包含2，至少出现两个不同的非零挡位。",
+      "source_criterion": "默认D任务通过，动力审计通过，实际模式含2，实际挡位记录至少两个非零挡位；保留实际挡位与曲线，不另测试非法换挡请求。",
+      "profiles": [
+        "tractor_powershift"
+      ],
+      "check": "powershift",
+      "evidence": "powertrain-audit.json",
+      "result": "模式2；非零挡位为1、2、3、4；动力核对通过。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "在配置页确认“动力换挡”按钮高亮后再点“启动HIL仿真”，不要保留CVT选择。",
+        "在Gazebo观察拖拉机完成两条作业行和地头转弯；本工况自动换挡，不需要在界面寻找手动1挡、2挡按钮。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-005”，核对“VCU-e”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.1.5。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "tractor_powershift": "active_modes=[2]；非零实际挡位=1、2、3、4；动力核对audit_passed=true；任务完成。"
+      }
+    },
+    {
+      "id": "VCU-f",
+      "case": "YL-FU-006",
+      "tc": "TC-HIL-VCU-001-f",
+      "clause": "3.1.6",
+      "report_ref": "4.1.6",
+      "criterion": "E应完成默认任务；动力报文核对应通过，运行模式包含3，总传动比在200至900范围内且发生非零变化。",
+      "source_criterion": "默认E任务通过，动力审计通过，实际模式含3，总传动比有非零变化且位于原200至900范围内；不测新增负载或参数边界。",
+      "profiles": [
+        "tractor_cvt"
+      ],
+      "check": "cvt",
+      "evidence": "powertrain-audit.json",
+      "result": "模式3；总传动比200至900；动力核对通过。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "点击左侧“HIL 变速箱”中的“CVT”，确认CVT高亮后点击“启动HIL仿真”。",
+        "观察拖拉机完成行驶、作业和转弯；不需要手动输入200或900，也不在任务中切换变速模式。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-006”，核对“VCU-f”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.1.6。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "tractor_cvt": "active_modes=[3]；实际总传动比最小值=200.000、最大值=900.000，变化量=700.000；动力核对audit_passed=true；任务完成。"
+      }
+    },
+    {
+      "id": "VCU-g",
+      "case": "YL-FU-007",
+      "tc": "TC-HIL-VCU-001-g",
+      "clause": "3.1.7",
+      "report_ref": "4.1.7",
+      "criterion": "D、E的0x642至0x645四类反馈均应有接收记录；ISOBUS返回载荷的匹配数应等于各类已接收报文数。",
+      "source_criterion": "原正常任务动力审计通过，0x642至0x645四类反馈均有实际收到及匹配统计，匹配数等于各自收到数；不推断全程零丢包。",
+      "profiles": [
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "power_feedback",
+      "evidence": "powertrain-audit.json",
+      "result": "D、E四类已接收反馈的载荷全部匹配，计数见报告3.3。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "分别以“动力换挡”和“CVT”启动D、E并完成默认作业，保持两段CAN链路连接。",
+        "软件不要求人员手工选择PGN或发送报文；任务结束后在测试记录中读取四类反馈的接收与匹配计数。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-007”，核对“VCU-g”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.1.7。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "tractor_powershift": "0x642：接收15357，匹配15357；0x643：接收15357，匹配15357；0x644：接收15357，匹配15357；0x645：接收15357，匹配15357；四类逐一满足接收数>0且匹配数=接收数。",
+        "tractor_cvt": "0x642：接收14997，匹配14997；0x643：接收14996，匹配14996；0x644：接收14996，匹配14996；0x645：接收14996，匹配14996；四类逐一满足接收数>0且匹配数=接收数。"
+      }
+    },
+    {
+      "id": "VCU-h",
+      "case": "YL-FU-008",
+      "tc": "TC-HIL-VCU-001-h",
+      "clause": "3.1.8",
+      "report_ref": "4.1.8",
+      "criterion": "D、E应按接近、第一作业行、地头转弯、第二作业行、停车顺序执行；各阶段与任务配置一致，action为completed，planned_points大于1。",
+      "source_criterion": "D/E实际stages名称和顺序与本次manifest.goals一致，五阶段均action=completed且planned_points大于1。",
+      "profiles": [
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "tractor_route",
+      "evidence": "hardware-evidence/pc/mission-result.json",
+      "result": "D、E均按接近、第一作业行、地头转弯、第二作业行、停车顺序完成。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "在Gazebo依次观察：车辆接近作业起点、下放圆盘耙走第一行、抬升并转弯、再次下放走第二行、到终点停车。",
+        "在下放作业及抬升转弯两个时机各保存一张截图；不要手工新增导航目标或拖动车辆。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-008”，核对“VCU-h”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.1.8。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "tractor_powershift": "approach：completed，planned_points=56；work_row_1：completed，planned_points=272；headland_turn：completed，planned_points=169；work_row_2：completed，planned_points=269；park：completed，planned_points=63；名称、顺序与manifest.goals一致。",
+        "tractor_cvt": "approach：completed，planned_points=56；work_row_1：completed，planned_points=273；headland_turn：completed，planned_points=165；work_row_2：completed，planned_points=265；park：completed，planned_points=62；名称、顺序与manifest.goals一致。"
+      }
+    },
+    {
+      "id": "VCU-i",
+      "case": "YL-FU-009",
+      "tc": "TC-HIL-VCU-001-i",
+      "clause": "3.1.9",
+      "report_ref": "4.1.9",
+      "criterion": "D、E到点后应观察5 s仿真时间；最后1 s内至少3组动力状态的模式和使能均为0、制动为1。",
+      "source_criterion": "终点后完整5秒仿真观察，最后1秒至少有3组实际动力状态，模式与使能为0、制动为1。只验收正常任务结束，不验收看门狗故障分支。",
+      "profiles": [
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "end_work",
+      "evidence": "end-work.json",
+      "result": "D：5 s观察通过，末1 s有20组状态满足要求；E：5 s观察通过，末1 s有21组状态满足要求。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "车辆到达终点后保持Gazebo继续运行，不立即点击停止；观察车辆是否停稳。",
+        "切回农机软件，等待记录行提示观察完成后再点“停止仿真”。模式、使能和制动原始值在自动记录中核对，不以车身静止画面代替。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-009”，核对“VCU-i”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.1.9。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "tractor_powershift": "终点观察5.000 s仿真时间，观察共100组；末1 s有20组，模式均为0、使能均为0、制动均为1；passed=true。",
+        "tractor_cvt": "终点观察5.000 s仿真时间，观察共100组；末1 s有21组，模式均为0、使能均为0、制动均为1；passed=true。"
+      }
+    },
+    {
+      "id": "VCU-j",
+      "case": "YL-FU-010",
+      "tc": "TC-HIL-VCU-001-j",
+      "clause": "3.1.10",
+      "report_ref": "4.1.10",
+      "criterion": "各工况应至少完成3道真车工作区保护检查，所有unchanged值均为true。",
+      "source_criterion": "本次real_runtime_checks.jsonl至少3道实际保护检查，全部unchanged=true；不修改X5真车工作区和服务。",
+      "profiles": [
+        "ackermann_apple",
+        "tracked_sprayer",
+        "tracked_shredder",
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "protected",
+      "evidence": "hardware-evidence/pc/real_runtime_checks.jsonl",
+      "result": "A至E各3道保护检查，unchanged均为true。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "仅使用农机软件的“启动HIL仿真”和“停止仿真”完成本条工况，不进入真车工作区修改文件。",
+        "记录保存后，在本条记录中查看保护检查次数与unchanged结果；该项由软件自动比较，不要求测试人员计算文件哈希。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-010”，核对“VCU-j”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.1.10。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "ackermann_apple": "3道真车工作区保护检查；全部unchanged=true。",
+        "tracked_sprayer": "3道真车工作区保护检查；全部unchanged=true。",
+        "tracked_shredder": "3道真车工作区保护检查；全部unchanged=true。",
+        "tractor_powershift": "3道真车工作区保护检查；全部unchanged=true。",
+        "tractor_cvt": "3道真车工作区保护检查；全部unchanged=true。"
+      }
+    },
+    {
+      "id": "IMP-a",
+      "case": "YL-FU-011",
+      "tc": "TC-HIL-IMP-001-a",
+      "clause": "3.2.1",
+      "report_ref": "4.2.1",
+      "criterion": "界面请求、运行程序核对信息、任务配置及固件应对应同一车型、机具和场景组合。",
+      "source_criterion": "本次界面请求、实际加载程序证明及保存的任务配置对应同一工况；实际固件匹配。不是安装尺寸或错误通道拒绝专项。",
+      "profiles": [
+        "ackermann_apple",
+        "tracked_sprayer",
+        "tracked_shredder",
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "binding",
+      "evidence": "runtime-attestation.json; configuration/manifest.json",
+      "result": "A至E的车型、机具、场景及固件均与工况表一致。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "在“Open Bag”中选中本工况机具卡片并点“安装”，再次选中时应显示“卸下”；核对详情名称后点面板“关闭”。",
+        "启动HIL后在Gazebo核对：A有机械臂，B有风送植保机，C有碎枝机，D/E拖拉机后部挂有圆盘耙；截图记录组合。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-011”，核对“IMP-a”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.2.1。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "ackermann_apple": "Car0（阿克曼小车）＋机械臂／苹果园；请求profile=ackermann_apple；固件=ackermann_apple；运行证明passed=true，任务配置与工况相符。",
+        "tracked_sprayer": "Car3（履带小车）＋风送植保机／苹果园；请求profile=tracked_sprayer；固件=tracked_isobus；运行证明passed=true，任务配置与工况相符。",
+        "tracked_shredder": "Car3（履带小车）＋碎枝机／苹果园；请求profile=tracked_shredder；固件=tracked_isobus；运行证明passed=true，任务配置与工况相符。",
+        "tractor_powershift": "Car4（通用轮式拖拉机）＋圆盘耙／宽地头机具运输区；请求profile=tractor_powershift；固件=tractor_powertrain；运行证明passed=true，任务配置与工况相符。",
+        "tractor_cvt": "Car4（通用轮式拖拉机）＋圆盘耙／宽地头机具运输区；请求profile=tractor_cvt；固件=tractor_powertrain；运行证明passed=true，任务配置与工况相符。"
+      }
+    },
+    {
+      "id": "IMP-b",
+      "case": "YL-FU-012",
+      "tc": "TC-HIL-IMP-001-b",
+      "clause": "3.2.2",
+      "report_ref": "4.2.2",
+      "criterion": "A的机械臂独立核对应通过；任务harvested应至少包含两个不同的果实标识。",
+      "source_criterion": "实际机械臂独立审计通过，本次任务harvested至少包含两个不同果实标识；不测不可达或非法关节请求。",
+      "profiles": [
+        "ackermann_apple"
+      ],
+      "check": "apple_pick",
+      "evidence": "apple-independent-audit.json",
+      "result": "harvest_apple_7、harvest_apple_5，两颗不同苹果夹取完成。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "在Gazebo等待小车驶到果树旁停车，不提前点“停止仿真”。",
+        "观察机械臂伸向果实、夹爪闭合、将苹果移向果盒，再对另一颗果实执行采摘；夹取或搬运时截图。",
+        "等待机械臂收拢、小车驶离并完成返程，再按记录提示结束任务。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-012”，核对“IMP-b”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.2.2。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "ackermann_apple": "机械臂独立核对passed=true，physical_picking.status=passed；harvested=harvest_apple_7、harvest_apple_5；不同果实数=2。"
+      }
+    },
+    {
+      "id": "IMP-c",
+      "case": "YL-FU-013",
+      "tc": "TC-HIL-IMP-001-c",
+      "clause": "3.2.3",
+      "report_ref": "4.2.3",
+      "criterion": "A的行驶夹爪保持核对结果应为passed，夹爪开度误差不超过0.25 mm。",
+      "source_criterion": "默认采摘任务中实际行驶保持审计status=passed；沿用原审计的0.25毫米上限，不新增夹持中错误请求专项。",
+      "profiles": [
+        "ackermann_apple"
+      ],
+      "check": "apple_hold",
+      "evidence": "apple-independent-audit.json",
+      "result": "保持核对通过；最大开度误差0.0073 mm，限值0.25 mm。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "在小车从起点驶向果树时观察夹爪是否持续误开合。",
+        "在机械臂采摘并收拢后，继续观察返程夹爪；分别保存行驶状态截图。",
+        "0.25 mm限值不能靠肉眼测量，结束后须在本条自动记录中核对开度误差和保持结果。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-013”，核对“IMP-c”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.2.3。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "ackermann_apple": "出发行驶：3660组，最大开度误差=0.007301 mm；返程行驶：2024组，最大开度误差=0.000581 mm；保持status=passed，上限0.25 mm。"
+      }
+    },
+    {
+      "id": "IMP-d",
+      "case": "YL-FU-014",
+      "tc": "TC-HIL-IMP-001-d",
+      "clause": "3.2.4",
+      "report_ref": "4.2.4",
+      "criterion": "A应正常完成任务；final_cargo应覆盖harvested中的全部果实，至少包含两个不同标识，inside_tray均为true。",
+      "source_criterion": "本次任务正常成功，至少两颗不同苹果实际进入原果盒，final_cargo覆盖全部harvested且inside_tray均为true。",
+      "profiles": [
+        "ackermann_apple"
+      ],
+      "check": "apple_cargo",
+      "evidence": "hardware-evidence/x5/mission/mission.json",
+      "result": "两颗果实均保留在果盒内，inside_tray均为true。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "等待机械臂把两颗苹果送入果盒后收拢，不在刚放果时立即结束。",
+        "让小车自动返程至终点；在终点观察期将Gazebo视角移到能看见果盒的位置，截取两颗苹果的画面。",
+        "观察完成后回农机软件点“停止仿真”，再核对果盒留果条目。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-014”，核对“IMP-d”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.2.4。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "ackermann_apple": "harvested=harvest_apple_7、harvest_apple_5；final_cargo：harvest_apple_7，inside_tray=true；harvest_apple_5，inside_tray=true；采摘集合与终点留果集合一致。"
+      }
+    },
+    {
+      "id": "IMP-e",
+      "case": "YL-FU-015",
+      "tc": "TC-HIL-IMP-001-e",
+      "clause": "3.2.5",
+      "report_ref": "4.2.5",
+      "criterion": "B应正常完成任务；存在active=true作业事件，且work_fan_joint和work_pump_joint同时大于50 rad/s的运行样本。",
+      "source_criterion": "本次任务成功，实际work_fan_joint和work_pump_joint均有大于50弧度每秒的运行样本，且存在active=true作业事件；截图补充外观。",
+      "profiles": [
+        "tracked_sprayer"
+      ],
+      "check": "sprayer",
+      "evidence": "hardware-evidence/pc/mission-result.json",
+      "result": "风机、水泵最高转速分别为94.12、83.70 rad/s，存在联动作业样本。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "以Car3安装“风送植保机”，启动B后等待车辆进入行驶作业段。",
+        "在Gazebo把视角转到风机喷头一侧，观察喷雾与车辆行走同时出现并截图；不额外添加喷头或手动开启其他机具。",
+        "记录保存后核对风机与水泵存在同一运行样本均大于50 rad/s的联动状态。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-015”，核对“IMP-e”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.2.5。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "tracked_sprayer": "work_fan_joint最高转速=94.122 rad/s；work_pump_joint最高转速=83.703 rad/s；active=true事件18个；运行样本1524组。两轴同一时刻均>50 rad/s的样本1398组；任务成功。"
+      }
+    },
+    {
+      "id": "IMP-f",
+      "case": "YL-FU-016",
+      "tc": "TC-HIL-IMP-001-f",
+      "clause": "3.2.6",
+      "report_ref": "4.2.6",
+      "criterion": "B到点后应观察5 s仿真时间；最后1 s内至少3组风机、水泵状态的转速绝对值均小于1 rad/s。",
+      "source_criterion": "终点后完整5秒仿真观察，最后1秒至少3组实际风机/水泵状态，全部转速绝对值小于1弧度每秒。喷头外观由截图记录，不宣称本条覆盖遮挡故障专项。",
+      "profiles": [
+        "tracked_sprayer"
+      ],
+      "check": "end_work",
+      "evidence": "end-work.json",
+      "result": "B：5 s观察通过，末1 s有21组状态满足要求。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "B到达终点时保持Gazebo打开，观察机具是否停止继续发射喷雾；已有雾粒的自然消散不作为继续发射。",
+        "等农机软件提示终点观察完成，再点“停止仿真”；不要在速度数据采集完成前关闭Gazebo。",
+        "在本条记录中核对末1 s样本数量和风机、水泵速度。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-016”，核对“IMP-f”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.2.6。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "tracked_sprayer": "终点观察5.000 s仿真时间，观察共101组；末1 s有21组，work_fan_joint最大绝对转速=0.000726 rad/s；work_pump_joint最大绝对转速=0.000726 rad/s；passed=true。"
+      }
+    },
+    {
+      "id": "IMP-g",
+      "case": "YL-FU-017",
+      "tc": "TC-HIL-IMP-001-g",
+      "clause": "3.2.7",
+      "report_ref": "4.2.7",
+      "criterion": "C应正常完成任务；存在active=true作业事件，work_shredder_joint转速有大于50 rad/s的样本；终点观察5 s，最后1 s内至少3组轴速绝对值均小于1 rad/s。",
+      "source_criterion": "本次任务成功，work_shredder_joint实际运行样本大于50弧度每秒，存在active=true，终点后实际停转检查通过。不是实物木料粉碎效果验收。",
+      "profiles": [
+        "tracked_shredder"
+      ],
+      "check": "shredder",
+      "evidence": "hardware-evidence/pc/mission-result.json; end-work.json",
+      "result": "碎枝轴最高转速131.61 rad/s，终点停转核对通过。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "以Car3安装“碎枝机”后启动C，在Gazebo观察行驶与碎枝轴运行，保存机具工作画面。",
+        "等待车辆到终点，继续观察刀轴停转；等终点观察完成提示后点“停止仿真”。",
+        "查看本条记录的运行转速、作业激活事件及末段停转核对，不用手发启停报文。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-017”，核对“IMP-g”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.2.7。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "tracked_shredder": "work_shredder_joint最高转速=131.609 rad/s；active=true事件12个；运行样本1404组。终点观察5.000 s仿真时间，观察共100组；末1 s有21组，work_shredder_joint最大绝对转速=0.000518 rad/s；passed=true。任务成功。"
+      }
+    },
+    {
+      "id": "IMP-h",
+      "case": "YL-FU-018",
+      "tc": "TC-HIL-IMP-001-h",
+      "clause": "3.2.8",
+      "report_ref": "4.2.8",
+      "criterion": "D、E应完成默认任务；悬挂位置应同时覆盖低于150和高于8850计数，目标值为0和9000计数，作业行存在入土状态。",
+      "source_criterion": "默认任务成功，实际悬挂位置同时覆盖低于150和高于8850计数，工作行有实际入土样本。沿用原0/9000目标与150计数范围，不做断令保持专项。",
+      "profiles": [
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "hitch",
+      "evidence": "independent/independent.json",
+      "result": "D：1269组，位置0.0至9005.3计数；E：1224组，位置0.3至9026.5计数，均有入土状态。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "运行D或E，在第一作业行观察圆盘耙下放并入土，截图。",
+        "地头转弯时观察圆盘耙抬离地面，截图；第二作业行观察再次下放。",
+        "悬挂由默认任务控制，软件没有要求本测试手动输入0或9000的操作；结束后读取悬挂计数。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-018”，核对“IMP-h”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.2.8。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "tractor_powershift": "1269组悬挂反馈；实际位置最小值=0.000、最大值=9005.290计数；低于150及高于8850计数均有样本，入土状态样本683组；五阶段任务全部完成。",
+        "tractor_cvt": "1224组悬挂反馈；实际位置最小值=0.326、最大值=9026.516计数；低于150及高于8850计数均有样本，入土状态样本626组；五阶段任务全部完成。"
+      }
+    },
+    {
+      "id": "IMP-i",
+      "case": "YL-FU-019",
+      "tc": "TC-HIL-IMP-001-i",
+      "clause": "3.2.9",
+      "report_ref": "4.2.9",
+      "criterion": "D、E的作业段记录应增长；机具抬升后历史痕迹至少保留1 s仿真时间且不新增错误作业段，历史核对passed为true。",
+      "source_criterion": "被动记录的实际作业段有增长，抬升后历史保留至少1秒仿真时间且不新增错误作业段，原history审计passed=true；截图记录翻土外观，不作土壤力学认证。",
+      "profiles": [
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "harrow",
+      "evidence": "harrow-history/result.json",
+      "result": "D：302段，抬升后保留68.501 s；E：301段，抬升后保留66.001 s。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "在D或E第一作业行，把Gazebo视角转到车后，观察并截图圆盘耙驶过的地面痕迹。",
+        "机具抬升转弯后继续观察刚才的地面，确认痕迹仍保留；不添加新地面模型或障碍物。",
+        "结束后在本条记录中查看作业段最大数量、抬升后保留时间和历史核对结果。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-019”，核对“IMP-i”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.2.9。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "tractor_powershift": "作业段最大数量=302；抬升后历史保留=68.501 s仿真时间；历史核对passed=true，抬升时无错误新增作业段。",
+        "tractor_cvt": "作业段最大数量=301；抬升后历史保留=66.001 s仿真时间；历史核对passed=true，抬升时无错误新增作业段。"
+      }
+    },
+    {
+      "id": "IMP-j",
+      "case": "YL-FU-020",
+      "tc": "TC-HIL-IMP-001-j",
+      "clause": "3.2.10",
+      "report_ref": "4.2.10",
+      "criterion": "A至E的X5机具任务结果均应成功，并满足对应采摘、植保、碎枝或悬挂作业的任务检查。",
+      "source_criterion": "五工况的本次X5任务结果实际成功；采摘、喷水、碎枝、悬挂作业对应的原任务自身检查满足。无结果、取消、错误或仅有启动请求均不得通过。",
+      "profiles": [
+        "ackermann_apple",
+        "tracked_sprayer",
+        "tracked_shredder",
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "mission",
+      "evidence": "hardware-evidence/pc/mission-result.json",
+      "result": "A至E任务结果均成功。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "按工况观察完整机具动作：A两果采摘和入盒，B行驶喷水，C行驶碎枝轴旋转，D/E悬挂升降和整地。",
+        "等待界面显示“HIL任务已完成”并完成终点观察后停止，不以打开Gazebo或单次机具动作作为结束。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-020”，核对“IMP-j”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.2.10。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "ackermann_apple": "X5任务外层状态=completed；任务结果=succeeded；对应机具和导航任务检查通过。",
+        "tracked_sprayer": "X5任务外层状态=completed；任务结果=succeeded；对应机具和导航任务检查通过。",
+        "tracked_shredder": "X5任务外层状态=completed；任务结果=succeeded；对应机具和导航任务检查通过。",
+        "tractor_powershift": "X5任务外层状态=completed；任务结果=passed；对应机具和导航任务检查通过。",
+        "tractor_cvt": "X5任务外层状态=completed；任务结果=passed；对应机具和导航任务检查通过。"
+      }
+    },
+    {
+      "id": "NAV-a",
+      "case": "YL-FU-021",
+      "tc": "TC-HIL-NAV-001-a",
+      "clause": "3.3.1",
+      "report_ref": "4.3.1",
+      "criterion": "传感器核对passed应为true；时钟、IMU和GNSS持续推进。A、B、C还应满足雷达、相机接收及PNG像素核对要求。",
+      "source_criterion": "运行阶段被动传感器审计passed=true，时钟、IMU及GNSS均持续推进；Car0/Car3另含雷达与相机接收及PNG像素核对，Car4不追加相机要求。",
+      "profiles": [
+        "ackermann_apple",
+        "tracked_sprayer",
+        "tracked_shredder",
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "sensors",
+      "evidence": "sensor-audit.json",
+      "result": "五工况时钟、IMU、GNSS接收核对通过；A至C雷达及图像核对通过，计数见报告3.4。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "启动本条工况，等待定位与硬件反馈就绪，观察Gazebo仿真时间持续增加且车辆开始运动。",
+        "本软件配置页不直接显示全部ROS消息计数；任务完成后从“测试记录”读取clock、imu、gnss及A/B/C的lidar、图像核对。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-021”，核对“NAV-a”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.3.1。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "ackermann_apple": "传感器核对passed=true；时钟=53组；IMU=520组；雷达=52组；raw=74组；GNSS=51组；压缩图像=74组；图像解码=74组；相机PNG像素核对通过。",
+        "tracked_sprayer": "传感器核对passed=true；时钟=57组；GNSS=56组；压缩图像=57组；图像解码=57组；IMU=1121组；雷达=56组；raw=56组；相机PNG像素核对通过。",
+        "tracked_shredder": "传感器核对passed=true；IMU=1194组；GNSS=60组；雷达=60组；时钟=59组；raw=59组；压缩图像=59组；图像解码=59组；相机PNG像素核对通过。",
+        "tractor_powershift": "传感器核对passed=true；时钟=138组；IMU=1374组；雷达=138组；GNSS=134组；本工况不追加相机像素要求。",
+        "tractor_cvt": "传感器核对passed=true；时钟=138组；IMU=1371组；GNSS=135组；雷达=137组；本工况不追加相机像素要求。"
+      }
+    },
+    {
+      "id": "NAV-b",
+      "case": "YL-FU-022",
+      "tc": "TC-HIL-NAV-001-b",
+      "clause": "3.3.2",
+      "report_ref": "4.3.2",
+      "criterion": "运行程序核对passed应为true且运行编号相符；A、B、C使用FAST-LIVO2+RTK，D、E使用NavSat，有独立定位样本。",
+      "source_criterion": "已加载程序证明passed=true且运行编号相符；Car0/Car3保持FAST-LIVO2+RTK，Car4保持NavSat配置；有独立定位样本，不以真值代替定位输入。",
+      "profiles": [
+        "ackermann_apple",
+        "tracked_sprayer",
+        "tracked_shredder",
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "runtime",
+      "evidence": "runtime-attestation.json",
+      "result": "A至C为FAST-LIVO2+RTK；D、E为NavSat。运行程序及定位样本核对通过。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "在“02 算法配置”中，A/B/C点击“LIVO+RTK”，D/E点击“NavSat”；核对右侧定位显示FAST-LIVO2+RTK或NavSat ESKF。",
+        "点击“启动HIL仿真”，等待“正在等待定位和硬件反馈就绪”阶段结束、车辆开始默认行驶；结束后查本条定位运行记录。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-022”，核对“NAV-b”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.3.2。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "ackermann_apple": "定位=LIVO+RTK；运行程序证明passed=true，current.profile和current.run_id与本次请求一致；具有独立定位样本2956组；原生MPPI动态库加载证明通过。",
+        "tracked_sprayer": "定位=LIVO+RTK；运行程序证明passed=true，current.profile和current.run_id与本次请求一致；具有独立定位样本1927组；原生MPPI动态库加载证明通过。",
+        "tracked_shredder": "定位=LIVO+RTK；运行程序证明passed=true，current.profile和current.run_id与本次请求一致；具有独立定位样本1991组；原生MPPI动态库加载证明通过。",
+        "tractor_powershift": "定位=NavSat；运行程序证明passed=true，current.profile和current.run_id与本次请求一致；具有独立定位样本26900组；原生MPPI动态库加载证明通过。",
+        "tractor_cvt": "定位=NavSat；运行程序证明passed=true，current.profile和current.run_id与本次请求一致；具有独立定位样本25499组；原生MPPI动态库加载证明通过。"
+      }
+    },
+    {
+      "id": "NAV-c",
+      "case": "YL-FU-023",
+      "tc": "TC-HIL-NAV-001-c",
+      "clause": "3.3.3",
+      "report_ref": "4.3.3",
+      "criterion": "每次记录应保存任务、Nav2参数、车型或模型文件及地图像素SHA-256，配置清单非空且与保存文件一致。",
+      "source_criterion": "本次归档含任务、Nav2参数、车型/模型文件及地图像素SHA-256，保存清单非空；明确记录当次配置，不改变原路线和地图。",
+      "profiles": [
+        "ackermann_apple",
+        "tracked_sprayer",
+        "tracked_shredder",
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "configuration",
+      "evidence": "configuration/manifest.json",
+      "result": "A/B/C/D/E分别保存6/8/8/7/7项配置，文件及地图校验通过。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "在“01 作业场景”点击本条场景，再到“02 算法配置”完成五组件选择，核对左下场景名称和右侧运行方案后启动HIL。",
+        "任务完成并正常停止后，从本条记录读取配置项数及地图校验结果；不要求测试人员导出或手动计算地图哈希。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-023”，核对“NAV-c”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.3.3。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "ackermann_apple": "保存配置6项，包括rdk/mission.json、rdk/nav2.yaml、车型/模型及地图信息；地图像素SHA-256=82d9495b00e370eaeac85914df101bcd40340551e6f62eff978ee4209616ea81；保存文件与清单校验一致。",
+        "tracked_sprayer": "保存配置8项，包括rdk/mission.json、rdk/nav2.yaml、车型/模型及地图信息；地图像素SHA-256=82d9495b00e370eaeac85914df101bcd40340551e6f62eff978ee4209616ea81；保存文件与清单校验一致。",
+        "tracked_shredder": "保存配置8项，包括rdk/mission.json、rdk/nav2.yaml、车型/模型及地图信息；地图像素SHA-256=82d9495b00e370eaeac85914df101bcd40340551e6f62eff978ee4209616ea81；保存文件与清单校验一致。",
+        "tractor_powershift": "保存配置7项，包括rdk/mission.json、rdk/nav2.yaml、车型/模型及地图信息；地图像素SHA-256=bf619417202b4f5266f1adf4bb17ceeeaa90df4e9b829d6ea13685bfd860959d；保存文件与清单校验一致。",
+        "tractor_cvt": "保存配置7项，包括rdk/mission.json、rdk/nav2.yaml、车型/模型及地图信息；地图像素SHA-256=bf619417202b4f5266f1adf4bb17ceeeaa90df4e9b829d6ea13685bfd860959d；保存文件与清单校验一致。"
+      }
+    },
+    {
+      "id": "NAV-d",
+      "case": "YL-FU-024",
+      "tc": "TC-HIL-NAV-001-d",
+      "clause": "3.3.4",
+      "report_ref": "4.3.4",
+      "criterion": "各工况应保存非空规划路径，原生MPPI控制库的运行程序核对通过；D、E每阶段planned_points大于1，A、B、C存在成功执行的非空导航路径。",
+      "source_criterion": "任务中实际保存非空规划路径；已加载的独立原生MPPI控制库证明通过。Car4每阶段planned_points大于1，其他工况navigation中存在成功执行且非空路径记录。",
+      "profiles": [
+        "ackermann_apple",
+        "tracked_sprayer",
+        "tracked_shredder",
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "planning",
+      "evidence": "hardware-evidence/pc/mission-result.json; runtime-attestation.json",
+      "result": "A保存2段路径，B、C各1段；D、E各5阶段，路径均执行成功，MPPI库核对通过。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "在“02 算法配置”点击规划栏“Hybrid-A*”和控制栏“MPPI”，核对右侧显示Smac Hybrid-A*、MPPI。",
+        "启动HIL后在Gazebo观察车辆沿默认路线行驶及转弯；不在RViz额外给目标、不改用普通“启动仿真”。",
+        "结束后查看本条记录中的非空路径、成功阶段及MPPI运行程序核对。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-024”，核对“NAV-d”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.3.4。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "ackermann_apple": "outbound路径点数=570、执行=成功；completion路径点数=273、执行=成功；实际运行的原生MPPI控制库证明passed=true。",
+        "tracked_sprayer": "outbound路径点数=970、执行=成功；实际运行的原生MPPI控制库证明passed=true。",
+        "tracked_shredder": "outbound路径点数=971、执行=成功；实际运行的原生MPPI控制库证明passed=true。",
+        "tractor_powershift": "approach路径点数=56、action=completed；work_row_1路径点数=272、action=completed；headland_turn路径点数=169、action=completed；work_row_2路径点数=269、action=completed；park路径点数=63、action=completed；实际运行的原生MPPI控制库证明passed=true。",
+        "tractor_cvt": "approach路径点数=56、action=completed；work_row_1路径点数=273、action=completed；headland_turn路径点数=165、action=completed；work_row_2路径点数=265、action=completed；park路径点数=62、action=completed；实际运行的原生MPPI控制库证明passed=true。"
+      }
+    },
+    {
+      "id": "NAV-e",
+      "case": "YL-FU-025",
+      "tc": "TC-HIL-NAV-001-e",
+      "clause": "3.3.5",
+      "report_ref": "4.3.5",
+      "criterion": "独立位姿轨迹应至少有3个样本，平移范围大于2 m，航向变化范围大于0.2 rad。",
+      "source_criterion": "独立真值轨迹有至少3个样本，平移范围大于2米且航向变化范围大于0.2弧度；不是直接修改模型位姿。",
+      "profiles": [
+        "ackermann_apple",
+        "tracked_sprayer",
+        "tracked_shredder",
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "movement",
+      "evidence": "independent/independent*.json",
+      "result": "A：实际位姿1895组；平移范围39.724m，航向变化3.438rad。\nB：实际位姿2864组；平移范围39.064m，航向变化3.668rad。\nC：实际位姿2865组；平移范围39.144m，航向变化3.735rad。\nD：实际位姿1259组；平移范围38.045m，航向变化3.367rad。\nE：实际位姿1224组；平移范围37.980m，航向变化3.380rad。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "启动后在Gazebo观察车辆离开初始位置；在直线行驶和转弯时各保存一张截图。",
+        "可用鼠标改变观察视角，但不要切换到模型移动工具后拖动车辆。",
+        "完成后在本条记录读取位姿样本、平移范围和航向变化，和阈值比较。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-025”，核对“NAV-e”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.3.5。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "ackermann_apple": "实际位姿1895组；平移范围39.724m，航向变化3.438rad。",
+        "tracked_sprayer": "实际位姿2864组；平移范围39.064m，航向变化3.668rad。",
+        "tracked_shredder": "实际位姿2865组；平移范围39.144m，航向变化3.735rad。",
+        "tractor_powershift": "实际位姿1259组；平移范围38.045m，航向变化3.367rad。",
+        "tractor_cvt": "实际位姿1224组；平移范围37.980m，航向变化3.380rad。"
+      }
+    },
+    {
+      "id": "NAV-f",
+      "case": "YL-FU-026",
+      "tc": "TC-HIL-NAV-001-f",
+      "clause": "3.3.6",
+      "report_ref": "4.3.6",
+      "criterion": "按仿真消息时戳形成有效的定位XY误差和路径跟踪XY误差样本，保存样本数、P95及最大值；数值应有限。本项不设置精度数值合格阈值。",
+      "source_criterion": "按消息仿真时戳取得定位XY和路径跟踪XY的有效测量样本，保存P95、最大值及样本数，结果有限；本条只验收可测量与可追溯，不新增精度承诺。",
+      "profiles": [
+        "ackermann_apple",
+        "tracked_sprayer",
+        "tracked_shredder",
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "poses",
+      "evidence": "pose-audit.json",
+      "result": "五工况定位及路径跟踪测量有效，样本数、P95及最大值见报告3.5。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "按所选工况完整运行至终点，让系统自动采集定位和路径，不需要手工在地图上量距离。",
+        "正常停止后点击“测试记录”，查找本条，分别读取localization_xy和path_tracking_xy的samples、p95_m、maximum_m。",
+        "核对两类样本数均大于0、统计数值有效；本项不把P95或最大值与未规定的精度限值比较。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-026”，核对“NAV-f”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.3.6。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "ackermann_apple": "定位XY误差：2956组，P95=2.7579 cm，最大值=5.2461 cm；路径跟踪XY误差：11028组，P95=24.4338 cm，最大值=94.8438 cm；统计数值全部有限。",
+        "tracked_sprayer": "定位XY误差：1927组，P95=4.3229 cm，最大值=15.0894 cm；路径跟踪XY误差：27807组，P95=27.0445 cm，最大值=92.7190 cm；统计数值全部有限。",
+        "tracked_shredder": "定位XY误差：1991组，P95=2.7384 cm，最大值=13.0768 cm；路径跟踪XY误差：27923组，P95=29.6246 cm，最大值=90.6217 cm；统计数值全部有限。",
+        "tractor_powershift": "定位XY误差：26900组，P95=13.5965 cm，最大值=18.1094 cm；路径跟踪XY误差：7105组，P95=20.9690 cm，最大值=84.3619 cm；统计数值全部有限。",
+        "tractor_cvt": "定位XY误差：25499组，P95=16.6154 cm，最大值=22.5903 cm；路径跟踪XY误差：6678组，P95=16.5248 cm，最大值=92.0443 cm；统计数值全部有限。"
+      }
+    },
+    {
+      "id": "NAV-g",
+      "case": "YL-FU-027",
+      "tc": "TC-HIL-NAV-001-g",
+      "clause": "3.3.7",
+      "report_ref": "4.3.7",
+      "criterion": "A应完成配置的采摘前、后导航阶段；B、C按默认三点顺序提交路径，剩余路径索引连续推进至末段且终点误差满足容差；D、E按五阶段顺序完成。",
+      "source_criterion": "Car0实际完成配置的往返导航阶段；Car3按原三点顺序提交路径，原生剩余路径反馈连续推进到末段且独立终点误差满足原容差；Car4实际五阶段顺序完成。保留执行索引/实际目标，不要求人员重新选点。",
+      "profiles": [
+        "ackermann_apple",
+        "tracked_sprayer",
+        "tracked_shredder",
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "route",
+      "evidence": "hardware-evidence/pc/mission-result.json",
+      "result": "A采摘前后导航完成；B、C三点顺序及末段反馈通过；D、E五阶段顺序完成。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "点击“启动HIL仿真”后保留默认路线，不重新选点或添加回程目标。",
+        "按工况观察A采摘前后行驶、B/C沿三点路线推进、D/E两条作业行及地头转弯。",
+        "记录保存后核对目标及阶段顺序；B/C核对剩余路径到末段，不用车辆在中间点是否停车作为顺序判据。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-027”，核对“NAV-g”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.3.7。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "ackermann_apple": "outbound：请求4个目标，状态=succeeded，完成索引=3；completion：请求1个目标，状态=succeeded，完成索引=0；采摘前后导航均成功。",
+        "tracked_sprayer": "请求目标与默认三点列表同序；原生剩余路径索引：0→1；1→2；独立终点误差=0.407802 m，容差=0.418502 m。",
+        "tracked_shredder": "请求目标与默认三点列表同序；原生剩余路径索引：0→1；1→2；独立终点误差=0.398004 m，容差=0.418502 m。",
+        "tractor_powershift": "approach：completed，planned_points=56；work_row_1：completed，planned_points=272；headland_turn：completed，planned_points=169；work_row_2：completed，planned_points=269；park：completed，planned_points=63；名称、顺序与manifest.goals一致。",
+        "tractor_cvt": "approach：completed，planned_points=56；work_row_1：completed，planned_points=273；headland_turn：completed，planned_points=165；work_row_2：completed，planned_points=265；park：completed，planned_points=62；名称、顺序与manifest.goals一致。"
+      }
+    },
+    {
+      "id": "NAV-h",
+      "case": "YL-FU-028",
+      "tc": "TC-HIL-NAV-001-h",
+      "clause": "3.3.8",
+      "report_ref": "4.3.8",
+      "criterion": "各工况的完整X5任务应正常成功，具有最终任务结果。",
+      "source_criterion": "所选工况完整任务正常成功；不是仅启动Gazebo或行驶一小段。取消、失败或缺少最终任务结果均不通过。",
+      "profiles": [
+        "ackermann_apple",
+        "tracked_sprayer",
+        "tracked_shredder",
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "mission",
+      "evidence": "hardware-evidence/pc/mission-result.json",
+      "result": "A至E任务结果均成功。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "启动后让任务自动执行完整路线，不点击中途停止。",
+        "A需完成采摘及返程，B/C需完成三点路线与机具作业，D/E需完成两条作业行、转弯及停车。",
+        "看到“HIL任务已完成”后仍等待终点观察结束，再点“停止仿真”并核对最终任务结果。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-028”，核对“NAV-h”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.3.8。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "ackermann_apple": "X5任务外层状态=completed；任务结果=succeeded；对应机具和导航任务检查通过。",
+        "tracked_sprayer": "X5任务外层状态=completed；任务结果=succeeded；对应机具和导航任务检查通过。",
+        "tracked_shredder": "X5任务外层状态=completed；任务结果=succeeded；对应机具和导航任务检查通过。",
+        "tractor_powershift": "X5任务外层状态=completed；任务结果=passed；对应机具和导航任务检查通过。",
+        "tractor_cvt": "X5任务外层状态=completed；任务结果=passed；对应机具和导航任务检查通过。"
+      }
+    },
+    {
+      "id": "NAV-i",
+      "case": "YL-FU-029",
+      "tc": "TC-HIL-NAV-001-i",
+      "clause": "3.3.9",
+      "report_ref": "4.3.9",
+      "criterion": "终点应完成5 s仿真观察，位置误差不超过该车前后轴距的一半；A、B、C的最大平面速度不超过0.02 m/s，D、E不超过0.03 m/s。",
+      "source_criterion": "终点后原5秒仿真观察通过，位置在本车原半轴距容差内，实际速度满足Car0/Car3不超过0.02米每秒、Car4不超过0.03米每秒。替换原软件夹具和历史失败恢复核查，不宣称本次测试故障恢复。",
+      "profiles": [
+        "ackermann_apple",
+        "tracked_sprayer",
+        "tracked_shredder",
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "terminal",
+      "evidence": "terminal.json",
+      "result": "A：误差19.11 cm，小于26.33 cm；B：误差39.62 cm，小于41.85 cm；C：误差38.52 cm，小于41.85 cm；D：误差93.89 cm，小于109.26 cm；E：误差101.12 cm，小于109.26 cm。停车速度均满足要求。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "车辆驶到终点后保持Gazebo运行，观察其是否停稳且不再绕行。",
+        "等待农机软件显示终点观察完成再点“停止仿真”，不自行用现实时间数5秒。",
+        "在本条记录逐工况比较位置误差与半轴距，并核对最大速度：A/B/C≤0.02 m/s、D/E≤0.03 m/s；不另检查终点车头方向。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-029”，核对“NAV-i”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.3.9。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "ackermann_apple": "观察=5.000 s仿真时间；终点位置误差=19.108734 cm，半轴距容差=26.329374 cm；最大平面速度=0.000345780 m/s，限值=0.02 m/s；passed=true。",
+        "tracked_sprayer": "观察=5.000 s仿真时间；终点位置误差=39.619380 cm，半轴距容差=41.850155 cm；最大平面速度=0.001463122 m/s，限值=0.02 m/s；passed=true。",
+        "tracked_shredder": "观察=5.000 s仿真时间；终点位置误差=38.520459 cm，半轴距容差=41.850155 cm；最大平面速度=0.001451329 m/s，限值=0.02 m/s；passed=true。",
+        "tractor_powershift": "观察=5.000 s仿真时间；终点位置误差=93.885382 cm，半轴距容差=109.256210 cm；最大平面速度=0.000033819 m/s，限值=0.03 m/s；passed=true。",
+        "tractor_cvt": "观察=5.000 s仿真时间；终点位置误差=101.119170 cm，半轴距容差=109.256210 cm；最大平面速度=0.000348567 m/s，限值=0.03 m/s；passed=true。"
+      }
+    },
+    {
+      "id": "NAV-j",
+      "case": "YL-FU-030",
+      "tc": "TC-HIL-NAV-001-j",
+      "clause": "3.3.10",
+      "report_ref": "4.3.10",
+      "criterion": "终点观察期间新增规划目标数为0；记录应正常完成、正常停止且无采集错误，原始证据哈希可核对并绑定运行编号。",
+      "source_criterion": "终点观察无新增规划，所选本次记录无采集错误、正常完成且正常停止，原始证据哈希清单可核对，记录绑定实际运行编号；测试人员截图另附报告。",
+      "profiles": [
+        "ackermann_apple",
+        "tracked_sprayer",
+        "tracked_shredder",
+        "tractor_powershift",
+        "tractor_cvt"
+      ],
+      "check": "archive",
+      "evidence": "capture.json; evidence.json; terminal.json",
+      "result": "五工况新增规划目标均为0；记录完整，运行编号和证据校验一致。",
+      "setup": [
+        "1.1 在车库点击本表Car车型卡片（列表可滚动）。",
+        "1.2 点“Open Bag”，选雷达、RTK、工业相机、imu各点“安装”；显示“卸下”的保留。选本表机具点“安装”，其他作业机具先“卸下”；点右上“关闭”。",
+        "1.3 点车辆页“启动仿真”→“01 作业场景”→本表场景；检查高亮和左下名称。",
+        "1.4 点“02 算法配置”：STVL／视觉关闭／Hybrid-A*／MPPI；定位及“HIL 变速箱”按本表，核对“当前运行方案”。"
+      ],
+      "actions": [
+        "到点后观察车辆不再开始新一轮绕行，并等待记录行提示“观察已完成，请停止仿真”。",
+        "点击配置页左下“停止仿真”一次，等“HIL仿真已停止”及“自动记录已保存”后再点击顶部“测试记录”。",
+        "在本条记录核对新增规划为0、归档正常、无采集错误及证据校验通过，不能只看Gazebo关闭。"
+      ],
+      "records": [
+        "3.1 全程完成后切回软件，等“HIL任务已完成”和“观察已完成，请停止仿真”。5 s按仿真时间，以提示为准。",
+        "3.2 点左下“停止仿真”一次，等“HIL仿真已停止”和“自动记录已保存”。",
+        "3.3 点顶部“测试记录”，双击本轮日期时间文件夹，再双击“30项测试记录.txt”。",
+        "3.4 按Ctrl+F查“YL-FU-030”，核对“NAV-j”，读取每个适用工况的运行编号、结论和摘要并截图。",
+        "3.5 全部适用工况均须“通过”。详细数值及比较见报告§4.3.10。切换工况时点“返回车辆”→“返回车库”，重复第1至3行。"
+      ],
+      "actual": {
+        "ackermann_apple": "终点观察新增规划目标数=0；completed=true，closed=true，采集错误数=0；证据清单逐文件SHA-256校验一致，run_id与请求一致。",
+        "tracked_sprayer": "终点观察新增规划目标数=0；completed=true，closed=true，采集错误数=0；证据清单逐文件SHA-256校验一致，run_id与请求一致。",
+        "tracked_shredder": "终点观察新增规划目标数=0；completed=true，closed=true，采集错误数=0；证据清单逐文件SHA-256校验一致，run_id与请求一致。",
+        "tractor_powershift": "终点观察新增规划目标数=0；completed=true，closed=true，采集错误数=0；证据清单逐文件SHA-256校验一致，run_id与请求一致。",
+        "tractor_cvt": "终点观察新增规划目标数=0；completed=true，closed=true，采集错误数=0；证据清单逐文件SHA-256校验一致，run_id与请求一致。"
+      }
+    }
+  ],
+  "selected_runs": {
+    "ackermann_apple": "20261117T160700_521fdf7a",
+    "tracked_sprayer": "20261117T134959_0498bea9",
+    "tracked_shredder": "20261117T133333_b21a1f70",
+    "tractor_powershift": "20261117T144458_3fcd9f2b",
+    "tractor_cvt": "20261117T145122_a4564126"
+  },
+  "evidence_seals": {
+    "tracked_sprayer": {
+      "run_id": "20261117T134959_0498bea9",
+      "evidence_json_sha256": "6c755f1a78f85f4be93f7c48a03043a15d3db74d7c92b69dee71b777fa3cfa2c"
+    },
+    "tractor_cvt": {
+      "run_id": "20261117T145122_a4564126",
+      "evidence_json_sha256": "7882947c2a6a852f2ecdfbbee60bbcc1e479db280f9c622757cf2b8f173f2888"
+    },
+    "tracked_shredder": {
+      "run_id": "20261117T133333_b21a1f70",
+      "evidence_json_sha256": "19c7a28d4f23006ccffacc8100a571c54f3b4f7bcfde3459121484ca2ff4c6bd"
+    },
+    "ackermann_apple": {
+      "run_id": "20261117T160700_521fdf7a",
+      "evidence_json_sha256": "f0d6fb584b6a2cc7657df7e06ce0787f319a265285a0e775ae95dbcd40059796"
+    },
+    "tractor_powershift": {
+      "run_id": "20261117T144458_3fcd9f2b",
+      "evidence_json_sha256": "6b348556519b2b4e3328c5f780a336c30734a48e589adf92b4e0f08577277096"
+    }
+  },
+  "pictures": [
+    {
+      "profile": "ackermann_apple",
+      "run_id": "20261117T160700_521fdf7a",
+      "file": "apple-retry-160700-grasp.png",
+      "caption": "机械臂夹取后向果盒搬运",
+      "sha256": "977a9d8b4972c4296c19b807c266ec8780cf31478c060140fe05a5978c978b8c"
+    },
+    {
+      "profile": "ackermann_apple",
+      "run_id": "20261117T160700_521fdf7a",
+      "file": "apple-retry-160700-terminal.png",
+      "caption": "终点停车及两颗苹果留果",
+      "sha256": "a4d18894cd398fa621590e0783a74b8aaf88501f010884720cff2c372f9df1f8"
+    },
+    {
+      "profile": "tracked_sprayer",
+      "run_id": "20261117T134959_0498bea9",
+      "file": "sprayer-final-working.png",
+      "caption": "履带车植保喷水作业",
+      "sha256": "298ad71afc39db80c4a01e386613cb56529e8f9a4129ee8025bf4ce58a3e77ae"
+    },
+    {
+      "profile": "tracked_shredder",
+      "run_id": "20261117T133333_b21a1f70",
+      "file": "shredder-retry-working.png",
+      "caption": "履带车碎枝机具行驶作业",
+      "sha256": "d11a27e16ebfdd0963de950b115fa3de98ab610e75a0e42c27ce89256bbd4b93"
+    },
+    {
+      "profile": "tractor_powershift",
+      "run_id": "20261117T144458_3fcd9f2b",
+      "file": "powershift-working.png",
+      "caption": "动力换挡工况下圆盘耙作业",
+      "sha256": "7d873fd830f53087d0ccc410cb5f360b7989346284b0e2820abfc8f147a71452"
+    },
+    {
+      "profile": "tractor_cvt",
+      "run_id": "20261117T145122_a4564126",
+      "file": "cvt-raised-turn.png",
+      "caption": "CVT工况下悬挂抬升转弯",
+      "sha256": "78f06f92fea595b4ea3f3ba3a98cc235d25f414505bb01e472bfabe34e4a63fe"
+    }
+  ]
+}

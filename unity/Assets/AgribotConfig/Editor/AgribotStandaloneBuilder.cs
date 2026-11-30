@@ -150,7 +150,7 @@ namespace Agribot.VehicleConfiguration.Editor
             string source = Path.GetFullPath("Tools/LinuxIme/agribot_linux_ime.c");
             string library = Path.Combine(outputDirectory, "libagribot_linux_ime.so");
             RunCommand("/usr/bin/gcc", "-O2 -Wall -Wextra -Werror -fPIC -shared -pthread " +
-                "-Wl,-soname,libagribot_linux_ime.so -o \"" + library + "\" \"" + source + "\" -ldl");
+                "-Wl,-soname,libagribot_linux_ime.so -o \"" + library + "\" \"" + source + "\" -ldl -lX11");
         }
 
         private static void InstallDesktopEntry(string outputDirectory)

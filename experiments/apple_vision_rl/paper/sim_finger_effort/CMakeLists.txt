@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.16)
+project(apple_research_finger_effort LANGUAGES CXX)
+
+find_package(ament_cmake REQUIRED)
+find_package(gazebo REQUIRED)
+find_package(gazebo_ros REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(trajectory_msgs REQUIRED)
+
+add_library(apple_research_finger_effort SHARED finger_effort.cpp)
+target_compile_features(apple_research_finger_effort PRIVATE cxx_std_17)
+target_compile_options(apple_research_finger_effort PRIVATE -Wall -Wextra)
+target_include_directories(apple_research_finger_effort SYSTEM PRIVATE ${GAZEBO_INCLUDE_DIRS})
+target_link_directories(apple_research_finger_effort PRIVATE ${GAZEBO_LIBRARY_DIRS})
+target_link_libraries(apple_research_finger_effort ${GAZEBO_LIBRARIES})
+ament_target_dependencies(apple_research_finger_effort gazebo_ros rclcpp trajectory_msgs)

@@ -203,7 +203,7 @@ def install_profile(bundle, destination, workspace, planning_parameters=None):
     return destination / "profile.json"
 
 
-def prepare_run(profile_file, export_config, workspace, runs_directory, algorithm_id=ALGORITHM):
+def prepare_run(profile_file, export_config, workspace, runs_directory, algorithm_id=ALGORITHM, *, sprayer=False):
     profile_file, workspace = Path(profile_file).resolve(), Path(workspace).resolve()
     profile = read_json(profile_file)
     if (profile.get("schema_version") != 1 or profile.get("id") != PROFILE_ID
@@ -220,11 +220,12 @@ def prepare_run(profile_file, export_config, workspace, runs_directory, algorith
     if digest(template / "saved_route.json") != profile["route_sha256"]:
         raise ValueError("The original fixed route has changed")
     expected_vehicle = read_json(template / "reference/vehicle_config.json")
-    validate_vehicle(read_json(export_config), expected_vehicle)
-    generated = workspace / "src/agribot_vehicle_description/generated" / VEHICLE_ID
-    for relative, expected in profile["vehicle_hashes"].items():
-        if digest(generated / relative) != expected:
-            raise ValueError("Validated Car3 model changed: " + relative)
+    if not sprayer:
+        validate_vehicle(read_json(export_config), expected_vehicle)
+        generated = workspace / "src/agribot_vehicle_description/generated" / VEHICLE_ID
+        for relative, expected in profile["vehicle_hashes"].items():
+            if digest(generated / relative) != expected:
+                raise ValueError("Validated Car3 model changed: " + relative)
     # A fresh report directory must never inherit a previous passed result.
     run = Path(runs_directory).resolve() / datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     run.mkdir(parents=True)
@@ -235,6 +236,16 @@ def prepare_run(profile_file, export_config, workspace, runs_directory, algorith
             (run / source.name).symlink_to(source)
         else:
             shutil.copy2(source, run / source.name)
+    if sprayer:
+        from agribot_differential_fastlivo_mppi.fuxi_sprayer import prepare_current_vehicle
+        prepare_current_vehicle(export_config, workspace, run)
+        metadata_file = run / "preparation.json"
+        if metadata_file.is_file():
+            metadata = read_json(metadata_file)
+            if algorithm_id == "stvl_off_navsat_smac_hybrid_mppi":
+                metadata["controller_plugin"] = "nav2_mppi_controller::MPPIController"
+            metadata["scope"] = "Ordinary Fuxi simulation with current Car3 and simulated field sprayer"
+            write_json(metadata_file, metadata)
     if algorithm_id != ALGORITHM:
         points = route.get("manual_poses") or [route["path"][i] for i in route["anchor_path_indices"]]
         if len(points) != 104:
@@ -242,7 +253,7 @@ def prepare_run(profile_file, export_config, workspace, runs_directory, algorith
         (run / "waypoints.yaml").write_text(yaml.safe_dump({"frame_id": "map", "waypoints": points}))
     write_json(run / "software_launch.json", {"profile": str(profile_file), "name": profile["name"],
                "algorithm_id": algorithm_id, "vehicle_id": VEHICLE_ID, "unity_export": str(Path(export_config).resolve()),
-               "route_sha256": profile["route_sha256"], "source": "Unity simulation launcher"})
+               "route_sha256": profile["route_sha256"], "sprayer": sprayer, "source": "Unity simulation launcher"})
     return run
 
 
@@ -260,11 +271,13 @@ def main():
     run.add_argument("--workspace", type=Path, required=True)
     run.add_argument("--runs-directory", type=Path, required=True)
     run.add_argument("--algorithm", default=ALGORITHM)
+    run.add_argument("--sprayer", action="store_true")
     args = parser.parse_args()
     if args.command == "install":
         print(install_profile(args.bundle, args.destination, args.workspace, args.planning_parameters))
     else:
-        print(prepare_run(args.profile, args.export_config, args.workspace, args.runs_directory, args.algorithm))
+        print(prepare_run(args.profile, args.export_config, args.workspace, args.runs_directory, args.algorithm,
+                          sprayer=args.sprayer))
 
 
 if __name__ == "__main__":

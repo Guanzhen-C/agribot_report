@@ -14,6 +14,11 @@ atomically, preserving the selection, caret, character limit and surrogate
 pairs. Ordinary keys, clipboard commands and non-Fcitx traffic use the normal
 input path. The native queue is bounded and cleared on focus loss or disable.
 
+On X11 the same shim also bounds Fcitx candidate placement: a cursor rectangle
+already inside the desktop is passed through, while an off-screen rectangle
+from Unity is replaced by a visible anchor near the mouse. No IME preference
+or other application's input is changed.
+
 The assistant's `AssistantInputField` sends on Enter (including the numeric
 keypad) and inserts a newline on Shift+Enter without dropping focus. It ignores
 an Enter that confirms an IME candidate, including commits rejected at the
@@ -30,7 +35,7 @@ to activate the workaround. Other platforms and the Unity Editor retain the
 managed keyboard fallback. This workaround targets the current x86-64 Linux
 standalone/Fcitx setup; it is not a claim of universal IBus/Wayland support.
 
-Build requirements: GCC, glibc, libdl and pthread (already present on the build
+Build requirements: GCC, glibc, libdl, pthread and libX11 development headers (already present on the build
 workstation). The shim uses libdbus symbols already loaded by Unity and does not
 depend on a system-wide D-Bus configuration change.
 
@@ -38,7 +43,7 @@ Native checks:
 
 ```bash
 gcc -D_GNU_SOURCE -Wall -Wextra -Werror -pthread \
-  Tools/LinuxIme/test_linux_ime.c -ldl -o /tmp/agribot-ime-test
+  Tools/LinuxIme/test_linux_ime.c -ldl -lX11 -o /tmp/agribot-ime-test
 /tmp/agribot-ime-test
 ```
 

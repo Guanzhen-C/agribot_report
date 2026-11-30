@@ -926,7 +926,10 @@ def _external_scene_bundle(manifest_file):
     if data.get("schema_version") != 1:
         raise ValueError("Unsupported external simulation scene schema")
     result = {}
-    for key in ("world", "map", "waypoints"):
+    paths = ("world", "map", "waypoints")
+    if "scanned_visual_model" in data:
+        paths += ("scanned_visual_model",)
+    for key in paths:
         relative = Path(data[key])
         target = (path.parent / relative).resolve()
         if relative.is_absolute() or ".." in relative.parts or not target.is_file():
@@ -945,6 +948,7 @@ def _external_scene_bundle(manifest_file):
 def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument("vehicle_id", default_value="ackermann_current"),
+        DeclareLaunchArgument("generated_vehicle_dir", default_value=""),
         DeclareLaunchArgument("nav2_params_override", default_value="",
                               description="Optional validated Nav2 YAML for an isolated deployment-parameter simulation"),
         DeclareLaunchArgument("physical_truth_topic", default_value=""),
@@ -969,10 +973,13 @@ def _launch_vehicle(context):
     import re
     if not re.fullmatch(r"[a-zA-Z][a-zA-Z0-9_-]*", vehicle_id):
         raise ValueError("Invalid vehicle_id")
-    generated = os.path.join(description_share, "generated", vehicle_id)
+    generated = (LaunchConfiguration("generated_vehicle_dir").perform(context)
+                 or os.path.join(description_share, "generated", vehicle_id))
     with open(os.path.join(generated, "vehicle_config.json"), encoding="utf-8") as stream:
         import json
         vehicle = json.load(stream)
+    if vehicle.get("vehicleId") != vehicle_id:
+        raise ValueError("The generated vehicle does not match vehicle_id")
     had_manipulator = bool(vehicle.get("manipulators"))
     arm_option = LaunchConfiguration("manipulator").perform(context)
     from agribot_vehicle_config_tools.manipulator import default_manipulator
@@ -1081,12 +1088,19 @@ def _launch_vehicle(context):
     georeference_template = os.path.join(simulation_share, "config", "orchard_ackermann_sim_georeference.yaml")
     scenario = LaunchConfiguration("scenario").perform(context)
     external_manifest = LaunchConfiguration("scene_manifest").perform(context)
+    auxiliary_entities = []
     from agribot_farm_sim.scenarios import write_georeference
 
     reference_scene = scenario
     if external_manifest:
         external = _external_scene_bundle(external_manifest)
         world_file = external["world"]
+        if "scanned_visual_model" in external:
+            auxiliary_entities.append(Node(
+                package="gazebo_ros", executable="spawn_entity.py", name="scanned_visual_spawn",
+                arguments=["-entity", "fuxi_scanned_visual", "-file", external["scanned_visual_model"]],
+                output="screen",
+            ))
         map_directory, map_name = os.path.split(external["map"])
         waypoint_file = external["waypoints"]
         spawn_xy_yaw = external["spawn"]
@@ -1267,6 +1281,7 @@ def _launch_vehicle(context):
                     "transform_timeout_sec": 0.0,
                 }],
             ),
+            *auxiliary_entities,
             IncludeLaunchDescription(
                 PythonLaunchDescriptionSource(
                     os.path.join(

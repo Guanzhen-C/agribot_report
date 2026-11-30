@@ -20,6 +20,7 @@ namespace Agribot.VehicleConfiguration
         public string fixedVehicleId;
         public string fixedAlgorithmId;
         public bool HasFixedRoute => !string.IsNullOrWhiteSpace(simulationProfile);
+        public bool RequiresFuxiSprayer => HasFixedRoute && fixedVehicleId == "unity_car3";
     }
 
     public static class FarmScenarioCatalog

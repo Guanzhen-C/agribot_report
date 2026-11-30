@@ -74,6 +74,10 @@ def start(context):
     scene = bundle/"scene.json"
     scene = scene_with_sky(bundle, scene)
     runner_arguments = [str(bundle)]
+    generated = bundle / "current_car3"
+    vehicle_arguments = {"generated_vehicle_dir": str(generated)} if generated.is_dir() else {}
+    if LaunchConfiguration("tracking_controller").perform(context) == "rpp":
+        vehicle_arguments["nav2_params_override"] = str(bundle / "nav2_params.yaml")
     plan_manual_points = LaunchConfiguration("plan_manual_points").perform(context) == "true"
     planning_nodes = []
     if plan_manual_points:
@@ -122,8 +126,7 @@ def start(context):
         runner_arguments += ["--route-file", str(route_file), "--results-dir", str(output)]
     return planning_nodes + [
         IncludeLaunchDescription(PythonLaunchDescriptionSource(str(description/"launch/configured_ackermann_sim.launch.py")),
-                                 launch_arguments={"vehicle_id": "unity_car3", "scene_manifest": str(scene),
-                                                   "nav2_params_override": str(bundle/"nav2_params.yaml"),
+                                 launch_arguments={**vehicle_arguments, "vehicle_id": "unity_car3", "scene_manifest": str(scene),
                                                    "localization_mode": "navsat", "run_waypoints": "false", "manipulator": "false",
                                                    "physical_truth_topic": "/validation/physics_truth", "sim_navsat_odom_topic": "/validation/physics_truth",
                                                    "track_drive_plugin": str(Path(get_package_prefix("agribot_differential_fastlivo_mppi"))/"lib/libagribot_scanned_track_drive.so"),
@@ -142,6 +145,7 @@ def generate_launch_description():
         DeclareLaunchArgument("run_route", default_value="true"),
         DeclareLaunchArgument("keep_result", default_value="false"),
         DeclareLaunchArgument("plan_manual_points", default_value="false"),
+        DeclareLaunchArgument("tracking_controller", default_value="rpp", choices=["rpp", "mppi"]),
         DeclareLaunchArgument("diagnostic_start_anchor", default_value="1"),
         DeclareLaunchArgument("diagnostic_end_anchor", default_value="104"),
         DeclareLaunchArgument("rviz_config", default_value=str(Path(get_package_share_directory("agribot_differential_fastlivo_mppi"))/"config/scanned_saved_route.rviz")),
